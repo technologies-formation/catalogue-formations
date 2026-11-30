@@ -1,10 +1,10 @@
 # Rapport d’import du catalogue officiel
 
-- Date du snapshot : 2026-11-27
+- Date du snapshot : 2026-11-30
 - URL source : https://outils.ge.ch/referentiel/formation/CatalogueDescription/
-- Durée totale de l’import : 144.3 secondes
-- Taille du JSON final : 2.12 Mio (2218465 octets)
-- Empreinte SHA-256 du snapshot : `4f51c5facc065208db6ff6bd014e5a2eb787626ed84175e1672f3566a138d206`
+- Durée totale de l’import : 126.8 secondes
+- Taille du JSON final : 2.12 Mio (2218466 octets)
+- Empreinte SHA-256 du snapshot : `fa02ba38bca420f255ab3adddadbd21ad509db68f86a3838b5e74a841d9b9e6b`
 
 ## Synthèse
 
@@ -24,41 +24,31 @@ Les ajouts, suppressions et modifications sont des évolutions métier à examin
 | --- | ---: |
 | Cours dans le snapshot officiel | 1079 |
 | Cours dans le candidat | 1079 |
-| Cours ajoutés | 1 |
-| Cours supprimés | 1 |
-| Cours modifiés | 8 |
+| Cours ajoutés | 0 |
+| Cours supprimés | 0 |
+| Cours modifiés | 3 |
 | Cours dont les offres ont changé | 0 |
 | Anomalies techniques | 0 |
 
 ### Cours ajoutés
 
-| Code | Intitulé | Offres | Entité | Domaine |
-| --- | --- | --- | --- | --- |
-| SEM-10547 | ESII / Gérer facilement les ressources bibliographiques avec Zotero et ZoteroBib / Formation autonome en ligne | DIP-ES II - Offre de formation de l'ES II<br>DIP-SEM - Offre de formation du Service Écoles-Médias | DIP-SEM / Secteur Formation | Médias, image, numérique |
+Aucun cours ajouté.
 
 ### Cours supprimés
 
-| Code | Intitulé | Offres | Entité | Domaine |
-| --- | --- | --- | --- | --- |
-| SEM-10615 | CO-ESII / Le film au coeur des enjeux humains et sociaux de l'Amérique du Sud avec le festival FILMAR | DIP-CO - Offre de formation du Cycle d'orientation<br>DIP-ES II - Offre de formation de l'ES II<br>DIP-SEM - Offre de formation du Service Écoles-Médias | DIP-SEM / Secteur Formation | Sciences humaines et sociales |
+Aucun cours supprimé.
 
 ### Cours modifiés — champs visibles ou utilisés
 
 | Code | Intitulé candidat | Changements |
 | --- | --- | --- |
-| DIP-008 | MiDip' - Lunchs thématiques pour les cadres du DIP | `hasOpenSession` : « false » → « true » |
-| EP-093MDAS | Circle Song et improvisation méthode sonoga© | `hasOpenSession` : « true » → « false » |
-| EP-094MDAS | Beatbox | `hasOpenSession` : « true » → « false » |
-| SEM-10348 | EP-CO-ESII-OMP / Esprit critique : gestion de l'incertitude (bayésianisme) | `hasOpenSession` : « true » → « false » |
-| SEM-P4002 | EP / Formation institutionnelle obligatoire / Tablettes numériques au service des apprentissages / Formation hybride | `hasOpenSession` : « true » → « false » |
-| SEM-P4009 | EP / Formation institutionnelle obligatoire / Science informatique pour les enseignants 5P-6P | `hasOpenSession` : « true » → « false » |
-| TRT1019 | Word 365 Formulaires et modèles | `hasOpenSession` : « true » → « false » |
+| OMP-017TSA | Particularités cognitives et sensorielles des élèves avec autisme; outils pour les intégrer à la classe | `hasOpenSession` : « true » → « false » |
+| S2-EPS18 | Escalade : perfectionnement J+S | `hasOpenSession` : « false » → « true » |
+| SEM-P1544 | EP-OMP / Créer des récits interactifs avec ses élèves / Formation hybride | `hasOpenSession` : « true » → « false » |
 
 ### Cours modifiés — champs descriptifs longs
 
-| Code | Intitulé candidat | Champs modifiés |
-| --- | --- | --- |
-| CO-1172ENT | FIO IOSP : VISITES EN ENTREPRISE | `contentRaw` |
+Aucun champ descriptif long n’a changé.
 
 ### Changements d’offres
 
@@ -165,17 +155,17 @@ Libellés de blocs observés : `Contenu`, `Détails de l'inscription`, `Généra
 Ces sections n’ont pas été copiées car elles contenaient une adresse électronique ou un numéro de téléphone.
 
 - OCD001E — Informations complémentaires (`additionalInformationRaw`)
-- TRT701 — Informations complémentaires (`additionalInformationRaw`)
 - TRT700 — Informations complémentaires (`additionalInformationRaw`)
-- TRT703 — Informations complémentaires (`additionalInformationRaw`)
+- TRT701 — Informations complémentaires (`additionalInformationRaw`)
 - TRT702 — Informations complémentaires (`additionalInformationRaw`)
+- TRT703 — Informations complémentaires (`additionalInformationRaw`)
 - SFIN-001 — Généralités (`generalInformationRaw`)
 - SFIN-002 — Généralités (`generalInformationRaw`)
-- TRT011 — Informations complémentaires (`additionalInformationRaw`)
 - SFIN-003 — Généralités (`generalInformationRaw`)
+- TRT011 — Informations complémentaires (`additionalInformationRaw`)
 - TRT012 — Informations complémentaires (`additionalInformationRaw`)
-- TRT023 — Informations complémentaires (`additionalInformationRaw`)
 - TRT024 — Informations complémentaires (`additionalInformationRaw`)
+- TRT023 — Informations complémentaires (`additionalInformationRaw`)
 - EP-372FEX — Généralités (`generalInformationRaw`)
 - EP-373FEX — Généralités (`generalInformationRaw`)
 - CO-1172HES — Contenu (`contentRaw`)
@@ -210,7 +200,7 @@ Les contrôles structurels sont réussis. Toute intégration dans l’applicatio
 
 ## Promotion
 
-- Date et heure de promotion : 2026-11-27T13:44:39.344Z
-- Snapshot candidat validé : 2026-11-27
-- Empreinte SHA-256 : `4f51c5facc065208db6ff6bd014e5a2eb787626ed84175e1672f3566a138d206`
+- Date et heure de promotion : 2026-11-30T15:12:59.609Z
+- Snapshot candidat validé : 2026-11-30
+- Empreinte SHA-256 : `fa02ba38bca420f255ab3adddadbd21ad509db68f86a3838b5e74a841d9b9e6b`
 - Promotion manuelle confirmée.
