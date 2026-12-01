@@ -1,19 +1,19 @@
 # Rapport d’import du catalogue officiel
 
-- Date du snapshot : 2026-11-30
+- Date du snapshot : 2026-12-01
 - URL source : https://outils.ge.ch/referentiel/formation/CatalogueDescription/
-- Durée totale de l’import : 126.8 secondes
-- Taille du JSON final : 2.12 Mio (2218466 octets)
-- Empreinte SHA-256 du snapshot : `fa02ba38bca420f255ab3adddadbd21ad509db68f86a3838b5e74a841d9b9e6b`
+- Durée totale de l’import : 117.5 secondes
+- Taille du JSON final : 2.12 Mio (2219940 octets)
+- Empreinte SHA-256 du snapshot : `6e4d2ce7d44c7e52bf279b803344005a80d2cb257c308202af3a4a2a189e271c`
 
 ## Synthèse
 
-- Occurrences détectées dans l’index : 1634
-- Codes uniques : 1079
+- Occurrences détectées dans l’index : 1635
+- Codes uniques : 1080
 - Occurrences éliminées par déduplication : 555
 - Formations présentes dans plusieurs offres : 285
 - Nombre maximal d’offres pour une formation : 5
-- Fiches récupérées avec succès : 1079
+- Fiches récupérées avec succès : 1080
 - Fiches indisponibles : 0
 
 ## Comparaison avec le snapshot officiel
@@ -23,16 +23,18 @@ Les ajouts, suppressions et modifications sont des évolutions métier à examin
 | Indicateur | Valeur |
 | --- | ---: |
 | Cours dans le snapshot officiel | 1079 |
-| Cours dans le candidat | 1079 |
-| Cours ajoutés | 0 |
+| Cours dans le candidat | 1080 |
+| Cours ajoutés | 1 |
 | Cours supprimés | 0 |
-| Cours modifiés | 3 |
+| Cours modifiés | 4 |
 | Cours dont les offres ont changé | 0 |
 | Anomalies techniques | 0 |
 
 ### Cours ajoutés
 
-Aucun cours ajouté.
+| Code | Intitulé | Offres | Entité | Domaine |
+| --- | --- | --- | --- | --- |
+| PJ-0091 | Recherche dans Swisslex et Legalis | Pouvoir Judiciaire - Offre de formation du Pouvoir judiciaire | Secteur formation du Pouvoir judiciaire | FORMATION COLLABORATEURS |
 
 ### Cours supprimés
 
@@ -42,9 +44,10 @@ Aucun cours supprimé.
 
 | Code | Intitulé candidat | Changements |
 | --- | --- | --- |
-| OMP-017TSA | Particularités cognitives et sensorielles des élèves avec autisme; outils pour les intégrer à la classe | `hasOpenSession` : « true » → « false » |
-| S2-EPS18 | Escalade : perfectionnement J+S | `hasOpenSession` : « false » → « true » |
-| SEM-P1544 | EP-OMP / Créer des récits interactifs avec ses élèves / Formation hybride | `hasOpenSession` : « true » → « false » |
+| FP122 | FOCO TIR des Cadres | `hasOpenSession` : « true » → « false » |
+| OMP-001HY | Module autocontrôle: Bonnes pratiques d'hygiène & maîtrise du risque sanitaire | `hasOpenSession` : « true » → « false » |
+| PJ-0092 | Recherche dans la législation et la jurisprudence | `scheduledOpeningDates` : « 2026-12-01,2027-01-01,2027-02-01,2027-03-01,2027-04-01 » → « 2027-01-01,2027-02-01,2027-03-01,2027-04-01 » |
+| SEM1198 | Prendre soin de soi pour un meilleur équilibre au travail : intégrer les TOP dans son quotidien | `hasOpenSession` : « true » → « false » |
 
 ### Cours modifiés — champs descriptifs longs
 
@@ -99,23 +102,23 @@ Ces signaux sont informatifs et non bloquants. Ils ne modifient ni le ciblage ni
 | DIP-OMP - Offre formation de l'OMP | 228 | 228 |
 | DIP-SEM - Offre de formation du Service Écoles-Médias | 143 | 143 |
 | POLICE - CFPS - Centre de Formation de la Police | 191 | 191 |
-| Pouvoir Judiciaire - Offre de formation du Pouvoir judiciaire | 54 | 54 |
+| Pouvoir Judiciaire - Offre de formation du Pouvoir judiciaire | 55 | 55 |
 
 ## Disponibilité des champs
 
 | Champ | Présent | Pourcentage |
 | --- | ---: | ---: |
-| `organizingEntityRaw` | 1079/1079 | 100.0 % |
-| `domainRaw` | 1079/1079 | 100.0 % |
-| `themeRaw` | 999/1079 | 92.6 % |
-| `publicRaw` | 961/1079 | 89.1 % |
-| `durationRaw` | 1059/1079 | 98.1 % |
-| `targetAudienceRaw` | 962/1079 | 89.2 % |
-| `generalInformationRaw` | 531/1079 | 49.2 % |
-| `objectivesRaw` | 1024/1079 | 94.9 % |
-| `contentRaw` | 938/1079 | 86.9 % |
-| `prerequisitesRaw` | 374/1079 | 34.7 % |
-| `additionalInformationRaw` | 323/1079 | 29.9 % |
+| `organizingEntityRaw` | 1080/1080 | 100.0 % |
+| `domainRaw` | 1080/1080 | 100.0 % |
+| `themeRaw` | 1000/1080 | 92.6 % |
+| `publicRaw` | 962/1080 | 89.1 % |
+| `durationRaw` | 1060/1080 | 98.1 % |
+| `targetAudienceRaw` | 963/1080 | 89.2 % |
+| `generalInformationRaw` | 531/1080 | 49.2 % |
+| `objectivesRaw` | 1025/1080 | 94.9 % |
+| `contentRaw` | 938/1080 | 86.9 % |
+| `prerequisitesRaw` | 375/1080 | 34.7 % |
+| `additionalInformationRaw` | 323/1080 | 29.9 % |
 
 ### Correspondance des libellés officiels
 
@@ -164,8 +167,8 @@ Ces sections n’ont pas été copiées car elles contenaient une adresse élect
 - SFIN-003 — Généralités (`generalInformationRaw`)
 - TRT011 — Informations complémentaires (`additionalInformationRaw`)
 - TRT012 — Informations complémentaires (`additionalInformationRaw`)
-- TRT024 — Informations complémentaires (`additionalInformationRaw`)
 - TRT023 — Informations complémentaires (`additionalInformationRaw`)
+- TRT024 — Informations complémentaires (`additionalInformationRaw`)
 - EP-372FEX — Généralités (`generalInformationRaw`)
 - EP-373FEX — Généralités (`generalInformationRaw`)
 - CO-1172HES — Contenu (`contentRaw`)
@@ -200,7 +203,7 @@ Les contrôles structurels sont réussis. Toute intégration dans l’applicatio
 
 ## Promotion
 
-- Date et heure de promotion : 2026-11-30T15:12:59.609Z
-- Snapshot candidat validé : 2026-11-30
-- Empreinte SHA-256 : `fa02ba38bca420f255ab3adddadbd21ad509db68f86a3838b5e74a841d9b9e6b`
+- Date et heure de promotion : 2026-12-01T22:29:01.212Z
+- Snapshot candidat validé : 2026-12-01
+- Empreinte SHA-256 : `6e4d2ce7d44c7e52bf279b803344005a80d2cb257c308202af3a4a2a189e271c`
 - Promotion manuelle confirmée.
