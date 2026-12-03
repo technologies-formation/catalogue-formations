@@ -1,19 +1,19 @@
 # Rapport d’import du catalogue officiel
 
-- Date du snapshot : 2026-12-01
+- Date du snapshot : 2026-12-03
 - URL source : https://outils.ge.ch/referentiel/formation/CatalogueDescription/
-- Durée totale de l’import : 117.5 secondes
-- Taille du JSON final : 2.12 Mio (2219940 octets)
-- Empreinte SHA-256 du snapshot : `6e4d2ce7d44c7e52bf279b803344005a80d2cb257c308202af3a4a2a189e271c`
+- Durée totale de l’import : 117.7 secondes
+- Taille du JSON final : 2.12 Mio (2217921 octets)
+- Empreinte SHA-256 du snapshot : `54b9fe17fc4eed3347114b4eed2deb60cd1495248b282cc17c5c60a33fb2b799`
 
 ## Synthèse
 
-- Occurrences détectées dans l’index : 1635
-- Codes uniques : 1080
+- Occurrences détectées dans l’index : 1634
+- Codes uniques : 1079
 - Occurrences éliminées par déduplication : 555
 - Formations présentes dans plusieurs offres : 285
 - Nombre maximal d’offres pour une formation : 5
-- Fiches récupérées avec succès : 1080
+- Fiches récupérées avec succès : 1079
 - Fiches indisponibles : 0
 
 ## Comparaison avec le snapshot officiel
@@ -22,32 +22,45 @@ Les ajouts, suppressions et modifications sont des évolutions métier à examin
 
 | Indicateur | Valeur |
 | --- | ---: |
-| Cours dans le snapshot officiel | 1079 |
-| Cours dans le candidat | 1080 |
-| Cours ajoutés | 1 |
-| Cours supprimés | 0 |
-| Cours modifiés | 4 |
+| Cours dans le snapshot officiel | 1080 |
+| Cours dans le candidat | 1079 |
+| Cours ajoutés | 0 |
+| Cours supprimés | 1 |
+| Cours modifiés | 17 |
 | Cours dont les offres ont changé | 0 |
 | Anomalies techniques | 0 |
 
 ### Cours ajoutés
 
-| Code | Intitulé | Offres | Entité | Domaine |
-| --- | --- | --- | --- | --- |
-| PJ-0091 | Recherche dans Swisslex et Legalis | Pouvoir Judiciaire - Offre de formation du Pouvoir judiciaire | Secteur formation du Pouvoir judiciaire | FORMATION COLLABORATEURS |
+Aucun cours ajouté.
 
 ### Cours supprimés
 
-Aucun cours supprimé.
+| Code | Intitulé | Offres | Entité | Domaine |
+| --- | --- | --- | --- | --- |
+| FP252 | Formation au conseil en développement des compétences managériales (CED) dans le cadre des évaluations de compétences | POLICE - CFPS - Centre de Formation de la Police | Centre Formation Police et Métiers Sécurité | 02. FORMATION CONTINUE Police |
 
 ### Cours modifiés — champs visibles ou utilisés
 
 | Code | Intitulé candidat | Changements |
 | --- | --- | --- |
-| FP122 | FOCO TIR des Cadres | `hasOpenSession` : « true » → « false » |
-| OMP-001HY | Module autocontrôle: Bonnes pratiques d'hygiène & maîtrise du risque sanitaire | `hasOpenSession` : « true » → « false » |
-| PJ-0092 | Recherche dans la législation et la jurisprudence | `scheduledOpeningDates` : « 2026-12-01,2027-01-01,2027-02-01,2027-03-01,2027-04-01 » → « 2027-01-01,2027-02-01,2027-03-01,2027-04-01 » |
-| SEM1198 | Prendre soin de soi pour un meilleur équilibre au travail : intégrer les TOP dans son quotidien | `hasOpenSession` : « true » → « false » |
+| CO-01486 | Fonctionnement de la démocratie suisse et genevoise | `hasOpenSession` : « true » → « false » |
+| CO-01646 | À quels risques sommes-nous exposés à Genève ? | `hasOpenSession` : « true » → « false » |
+| CO-01652 | Plus jamais peur d'écrire II | `hasOpenSession` : « true » → « false » |
+| CO-01657 | Initiation aux arts du combat/jeux de lutte (module 2) | `hasOpenSession` : « true » → « false » |
+| CO-01674 | Relation Famille-Ecole / Approche interculturelle (DIAC) | `hasOpenSession` : « true » → « false » |
+| CO-01700 | Atelier d'écriture avec des élèves allophones (DIAC) | `hasOpenSession` : « true » → « false » |
+| CO-01704 | Inégalités et stéréotypes de genre: quelle pratique enseignante et quelle posture professionnelle ? | `hasOpenSession` : « true » → « false » |
+| CO-01708 | Ecrire pour apprendre en biologie. Quels écrits, quelle progressivité pour quelles démarches ? | `hasOpenSession` : « true » → « false » |
+| CO-01710 | Pratiquer la broderie avec ses élèves | `hasOpenSession` : « true » → « false » |
+| DIP-008 | MiDip' - Lunchs thématiques pour les cadres du DIP | `hasOpenSession` : « true » → « false » |
+| EP-1051 | Enseigner la musique au CE en articulant activités clés en main et objectifs PER | `hasOpenSession` : « true » → « false » |
+| EP-1053 | Éditer et relier un livre avec les moyens du bord CM | `hasOpenSession` : « true » → « false » |
+| EP-732 | Les inégalités scolaires de genre : de la théorie à la pratique, de la classe au préau | `hasOpenSession` : « true » → « false » |
+| OMP-084 | Le théâtre d'improvisation: un outil pédagogique ludique pour la cohésion de groupe et l'amélioration du climat scolaire. | `hasOpenSession` : « false » → « true » |
+| SEM-P1575 | EP-OMP / Découvrir l'intelligence artificielle / Formation hybride / NOUVEAU | `hasOpenSession` : « false » → « true » |
+| SEM0815 | Mi-parcours professionnel: donner un nouvel élan à sa carrière | `hasOpenSession` : « true » → « false » |
+| SEM1213 | Comment entretenir le sens et la motivation dans son activité professionnelle | `hasOpenSession` : « true » → « false » |
 
 ### Cours modifiés — champs descriptifs longs
 
@@ -101,24 +114,24 @@ Ces signaux sont informatifs et non bloquants. Ils ne modifient ni le ciblage ni
 | DIP-ES II - Offre de formation de l'ES II | 235 | 235 |
 | DIP-OMP - Offre formation de l'OMP | 228 | 228 |
 | DIP-SEM - Offre de formation du Service Écoles-Médias | 143 | 143 |
-| POLICE - CFPS - Centre de Formation de la Police | 191 | 191 |
+| POLICE - CFPS - Centre de Formation de la Police | 190 | 190 |
 | Pouvoir Judiciaire - Offre de formation du Pouvoir judiciaire | 55 | 55 |
 
 ## Disponibilité des champs
 
 | Champ | Présent | Pourcentage |
 | --- | ---: | ---: |
-| `organizingEntityRaw` | 1080/1080 | 100.0 % |
-| `domainRaw` | 1080/1080 | 100.0 % |
-| `themeRaw` | 1000/1080 | 92.6 % |
-| `publicRaw` | 962/1080 | 89.1 % |
-| `durationRaw` | 1060/1080 | 98.1 % |
-| `targetAudienceRaw` | 963/1080 | 89.2 % |
-| `generalInformationRaw` | 531/1080 | 49.2 % |
-| `objectivesRaw` | 1025/1080 | 94.9 % |
-| `contentRaw` | 938/1080 | 86.9 % |
-| `prerequisitesRaw` | 375/1080 | 34.7 % |
-| `additionalInformationRaw` | 323/1080 | 29.9 % |
+| `organizingEntityRaw` | 1079/1079 | 100.0 % |
+| `domainRaw` | 1079/1079 | 100.0 % |
+| `themeRaw` | 999/1079 | 92.6 % |
+| `publicRaw` | 961/1079 | 89.1 % |
+| `durationRaw` | 1059/1079 | 98.1 % |
+| `targetAudienceRaw` | 962/1079 | 89.2 % |
+| `generalInformationRaw` | 530/1079 | 49.1 % |
+| `objectivesRaw` | 1024/1079 | 94.9 % |
+| `contentRaw` | 937/1079 | 86.8 % |
+| `prerequisitesRaw` | 374/1079 | 34.7 % |
+| `additionalInformationRaw` | 323/1079 | 29.9 % |
 
 ### Correspondance des libellés officiels
 
@@ -160,15 +173,15 @@ Ces sections n’ont pas été copiées car elles contenaient une adresse élect
 - OCD001E — Informations complémentaires (`additionalInformationRaw`)
 - TRT700 — Informations complémentaires (`additionalInformationRaw`)
 - TRT701 — Informations complémentaires (`additionalInformationRaw`)
-- TRT702 — Informations complémentaires (`additionalInformationRaw`)
 - TRT703 — Informations complémentaires (`additionalInformationRaw`)
+- TRT702 — Informations complémentaires (`additionalInformationRaw`)
 - SFIN-001 — Généralités (`generalInformationRaw`)
 - SFIN-002 — Généralités (`generalInformationRaw`)
-- SFIN-003 — Généralités (`generalInformationRaw`)
 - TRT011 — Informations complémentaires (`additionalInformationRaw`)
+- SFIN-003 — Généralités (`generalInformationRaw`)
 - TRT012 — Informations complémentaires (`additionalInformationRaw`)
-- TRT023 — Informations complémentaires (`additionalInformationRaw`)
 - TRT024 — Informations complémentaires (`additionalInformationRaw`)
+- TRT023 — Informations complémentaires (`additionalInformationRaw`)
 - EP-372FEX — Généralités (`generalInformationRaw`)
 - EP-373FEX — Généralités (`generalInformationRaw`)
 - CO-1172HES — Contenu (`contentRaw`)
@@ -203,7 +216,7 @@ Les contrôles structurels sont réussis. Toute intégration dans l’applicatio
 
 ## Promotion
 
-- Date et heure de promotion : 2026-12-01T22:29:01.212Z
-- Snapshot candidat validé : 2026-12-01
-- Empreinte SHA-256 : `6e4d2ce7d44c7e52bf279b803344005a80d2cb257c308202af3a4a2a189e271c`
+- Date et heure de promotion : 2026-12-03T03:40:58.346Z
+- Snapshot candidat validé : 2026-12-03
+- Empreinte SHA-256 : `54b9fe17fc4eed3347114b4eed2deb60cd1495248b282cc17c5c60a33fb2b799`
 - Promotion manuelle confirmée.
