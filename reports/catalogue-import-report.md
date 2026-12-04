@@ -1,10 +1,10 @@
 # Rapport d’import du catalogue officiel
 
-- Date du snapshot : 2026-12-03
+- Date du snapshot : 2026-12-04
 - URL source : https://outils.ge.ch/referentiel/formation/CatalogueDescription/
-- Durée totale de l’import : 117.7 secondes
-- Taille du JSON final : 2.12 Mio (2217921 octets)
-- Empreinte SHA-256 du snapshot : `54b9fe17fc4eed3347114b4eed2deb60cd1495248b282cc17c5c60a33fb2b799`
+- Durée totale de l’import : 140.6 secondes
+- Taille du JSON final : 2.12 Mio (2217923 octets)
+- Empreinte SHA-256 du snapshot : `20dfb1197ce475f940f669a5faea52110f9754413f7fc11b57d9fc66efd1ee56`
 
 ## Synthèse
 
@@ -22,11 +22,11 @@ Les ajouts, suppressions et modifications sont des évolutions métier à examin
 
 | Indicateur | Valeur |
 | --- | ---: |
-| Cours dans le snapshot officiel | 1080 |
+| Cours dans le snapshot officiel | 1079 |
 | Cours dans le candidat | 1079 |
 | Cours ajoutés | 0 |
-| Cours supprimés | 1 |
-| Cours modifiés | 17 |
+| Cours supprimés | 0 |
+| Cours modifiés | 4 |
 | Cours dont les offres ont changé | 0 |
 | Anomalies techniques | 0 |
 
@@ -36,31 +36,16 @@ Aucun cours ajouté.
 
 ### Cours supprimés
 
-| Code | Intitulé | Offres | Entité | Domaine |
-| --- | --- | --- | --- | --- |
-| FP252 | Formation au conseil en développement des compétences managériales (CED) dans le cadre des évaluations de compétences | POLICE - CFPS - Centre de Formation de la Police | Centre Formation Police et Métiers Sécurité | 02. FORMATION CONTINUE Police |
+Aucun cours supprimé.
 
 ### Cours modifiés — champs visibles ou utilisés
 
 | Code | Intitulé candidat | Changements |
 | --- | --- | --- |
-| CO-01486 | Fonctionnement de la démocratie suisse et genevoise | `hasOpenSession` : « true » → « false » |
-| CO-01646 | À quels risques sommes-nous exposés à Genève ? | `hasOpenSession` : « true » → « false » |
-| CO-01652 | Plus jamais peur d'écrire II | `hasOpenSession` : « true » → « false » |
-| CO-01657 | Initiation aux arts du combat/jeux de lutte (module 2) | `hasOpenSession` : « true » → « false » |
-| CO-01674 | Relation Famille-Ecole / Approche interculturelle (DIAC) | `hasOpenSession` : « true » → « false » |
-| CO-01700 | Atelier d'écriture avec des élèves allophones (DIAC) | `hasOpenSession` : « true » → « false » |
-| CO-01704 | Inégalités et stéréotypes de genre: quelle pratique enseignante et quelle posture professionnelle ? | `hasOpenSession` : « true » → « false » |
-| CO-01708 | Ecrire pour apprendre en biologie. Quels écrits, quelle progressivité pour quelles démarches ? | `hasOpenSession` : « true » → « false » |
-| CO-01710 | Pratiquer la broderie avec ses élèves | `hasOpenSession` : « true » → « false » |
-| DIP-008 | MiDip' - Lunchs thématiques pour les cadres du DIP | `hasOpenSession` : « true » → « false » |
-| EP-1051 | Enseigner la musique au CE en articulant activités clés en main et objectifs PER | `hasOpenSession` : « true » → « false » |
-| EP-1053 | Éditer et relier un livre avec les moyens du bord CM | `hasOpenSession` : « true » → « false » |
-| EP-732 | Les inégalités scolaires de genre : de la théorie à la pratique, de la classe au préau | `hasOpenSession` : « true » → « false » |
-| OMP-084 | Le théâtre d'improvisation: un outil pédagogique ludique pour la cohésion de groupe et l'amélioration du climat scolaire. | `hasOpenSession` : « false » → « true » |
-| SEM-P1575 | EP-OMP / Découvrir l'intelligence artificielle / Formation hybride / NOUVEAU | `hasOpenSession` : « false » → « true » |
-| SEM0815 | Mi-parcours professionnel: donner un nouvel élan à sa carrière | `hasOpenSession` : « true » → « false » |
-| SEM1213 | Comment entretenir le sens et la motivation dans son activité professionnelle | `hasOpenSession` : « true » → « false » |
+| EP-088EVEN | Prévention numérique 7P-8P : atelier Action Innocence | `hasOpenSession` : « false » → « true » |
+| SEM-P1575 | EP-OMP / Découvrir l'intelligence artificielle / Formation hybride / NOUVEAU | `hasOpenSession` : « true » → « false » |
+| SEM1081 | Planifier et piloter un projet | `hasOpenSession` : « true » → « false » |
+| SEM1201 | Hermes Edition 2022: bases | `hasOpenSession` : « true » → « false » |
 
 ### Cours modifiés — champs descriptifs longs
 
@@ -173,15 +158,15 @@ Ces sections n’ont pas été copiées car elles contenaient une adresse élect
 - OCD001E — Informations complémentaires (`additionalInformationRaw`)
 - TRT700 — Informations complémentaires (`additionalInformationRaw`)
 - TRT701 — Informations complémentaires (`additionalInformationRaw`)
-- TRT703 — Informations complémentaires (`additionalInformationRaw`)
 - TRT702 — Informations complémentaires (`additionalInformationRaw`)
+- TRT703 — Informations complémentaires (`additionalInformationRaw`)
 - SFIN-001 — Généralités (`generalInformationRaw`)
 - SFIN-002 — Généralités (`generalInformationRaw`)
-- TRT011 — Informations complémentaires (`additionalInformationRaw`)
 - SFIN-003 — Généralités (`generalInformationRaw`)
+- TRT011 — Informations complémentaires (`additionalInformationRaw`)
 - TRT012 — Informations complémentaires (`additionalInformationRaw`)
-- TRT024 — Informations complémentaires (`additionalInformationRaw`)
 - TRT023 — Informations complémentaires (`additionalInformationRaw`)
+- TRT024 — Informations complémentaires (`additionalInformationRaw`)
 - EP-372FEX — Généralités (`generalInformationRaw`)
 - EP-373FEX — Généralités (`generalInformationRaw`)
 - CO-1172HES — Contenu (`contentRaw`)
@@ -216,7 +201,7 @@ Les contrôles structurels sont réussis. Toute intégration dans l’applicatio
 
 ## Promotion
 
-- Date et heure de promotion : 2026-12-03T03:40:58.346Z
-- Snapshot candidat validé : 2026-12-03
-- Empreinte SHA-256 : `54b9fe17fc4eed3347114b4eed2deb60cd1495248b282cc17c5c60a33fb2b799`
+- Date et heure de promotion : 2026-12-04T05:08:27.592Z
+- Snapshot candidat validé : 2026-12-04
+- Empreinte SHA-256 : `20dfb1197ce475f940f669a5faea52110f9754413f7fc11b57d9fc66efd1ee56`
 - Promotion manuelle confirmée.
