@@ -42,7 +42,7 @@ test('suivi public : borne vérifiée, sans reprendre le tarif nominal du moteur
 })
 test('serveur réel : préparation inactive, santé et catalogue disponibles sans aucun appel OpenAI',{timeout:15000},async t=>{
  const holder=net.createServer();await new Promise(resolve=>holder.listen(0,'127.0.0.1',resolve));const port=holder.address().port;await new Promise(resolve=>holder.close(resolve))
- const child=spawn(process.execPath,['server/searchApi.mjs'],{cwd:new URL('../',import.meta.url),env:{...process.env,PORT:String(port),NODE_ENV:'test',CATALOGUE_SYNC_ENABLED:'false',A658_CONSUMPTION_ENABLED:'false',A658_PUBLIC_PILOT_ENABLED:'false',OPENAI_API_KEY:'SYNTHETIC_KEY'},stdio:['ignore','pipe','pipe']})
+ const child=spawn(process.execPath,['server/searchApi.mjs'],{cwd:new URL('../',import.meta.url),env:{...process.env,PORT:String(port),NODE_ENV:'test',CATALOGUE_SYNC_ENABLED:'false',A658_CONSUMPTION_ENABLED:'false',A658_PUBLIC_PILOT_ENABLED:'false',OPENAI_API_KEY:''},stdio:['ignore','pipe','pipe']})
  let output='';child.stdout.on('data',c=>output+=c);child.stderr.on('data',c=>output+=c)
  t.after(async()=>{if(child.exitCode===null&&child.signalCode===null){child.kill('SIGTERM');await new Promise(resolve=>child.once('exit',resolve))}})
  const origin='http://127.0.0.1:'+port
@@ -50,12 +50,18 @@ test('serveur réel : préparation inactive, santé et catalogue disponibles san
  for(let i=0;i<150;i++){try{health=await fetch(origin+'/api/health');break}catch{await new Promise(resolve=>setTimeout(resolve,20))}}
  assert.ok(health,output);assert.equal(health.status,200);assert.equal((await health.json()).publicPilotEnabled,false)
  assert.equal((await fetch(origin+'/api/catalogue')).status,200)
+ const classic=await fetch(origin+'/api/catalogue/classic-search',{
+  method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query:'TRT1005'}),
+ })
+ assert.equal(classic.status,200)
+ assert.deepEqual((await classic.json()).courses.map(course=>course.code),['TRT1005'])
  const response=await fetch(origin+'/api/public/search',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query:'Fictif'})})
  assert.equal(response.status,503);assert.equal((await response.json()).code,'public_disabled');assert.match(output,/Pilote public du catalogue : désactivé/)
 })
 test('serveur réel isolé : authentification, concurrence partagée et attribution du coût public au suivi Assistant',{timeout:15000},async t=>{
  const f=fixture(t),tracking=join(f.root,'tracking'),started=join(f.root,'started'),release=join(f.root,'release'),guard=join(f.root,'guard.mjs')
  const script=`import {writeFileSync,existsSync} from 'node:fs';
+ Date.now=()=>${now()};
  let calls=0;
  globalThis.fetch=async(url,init)=>{
   if(url!=='https://api.openai.com/v1/responses'||init.method!=='POST')throw Error('Forbidden network');
