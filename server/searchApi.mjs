@@ -16,6 +16,7 @@ import { createCorsHandler } from './cors.mjs'
 import { handleProfileReferences } from './profileReferences.mjs'
 import {createPublicCatalogueRuntime,publicCatalogueUsage} from './publicPilotRuntime.mjs'
 import {PublicCostError} from './publicCostPolicy.mjs'
+import { searchCourses } from '../src/domain/courseSearch.js'
 
 const consumption=readConsumptionEnvironment(process.env)
 const PORT = Number(process.env.PORT || 8787)
@@ -35,6 +36,7 @@ const MAX_CONCURRENT_SEARCHES = positiveIntegerEnv(
 
 let activeLunaSearches = 0
 const rateLimits = new Map()
+const classicSearchRateLimits = new Map()
 const serveStaticFrontend = createStaticFrontendHandler()
 const publicCatalogue=createPublicCatalogueRuntime({
   privateDirectories:consumption?[consumption.ledger.directory]:[],
@@ -59,18 +61,18 @@ function getClientIp(request) {
   return request.socket.remoteAddress || 'unknown'
 }
 
-function applyRateLimit(request, response) {
+function applyRateLimit(request, response, limits = rateLimits) {
   const now = Date.now()
 
-  for (const [ip, entry] of rateLimits) {
+  for (const [ip, entry] of limits) {
     if (now >= entry.resetAt) {
-      rateLimits.delete(ip)
+      limits.delete(ip)
     }
   }
 
   const clientIp = getClientIp(request)
 
-  let entry = rateLimits.get(clientIp)
+  let entry = limits.get(clientIp)
 
   if (!entry || now >= entry.resetAt) {
     entry = {
@@ -80,7 +82,7 @@ function applyRateLimit(request, response) {
   }
 
   entry.count += 1
-  rateLimits.set(clientIp, entry)
+    limits.set(clientIp, entry)
 
   if (entry.count > RATE_LIMIT_MAX) {
     const retryAfter = Math.max(
@@ -209,6 +211,35 @@ const server = http.createServer(async (request, response) => {
       courses: current.search.courses.map(course=>({...course,officialData:{...course.officialData,durationRaw:current.search.detailedByCode.get(course.code)?.duration??'',sourceSnapshotDate:current.metadata.snapshotDate,scheduledOpeningDates:current.search.detailedByCode.get(course.code)?.sessionAvailability?.scheduledOpeningDates??[]}})),
       catalogue: catalogueStore.status(),
     })
+    return
+  }
+
+  if (request.method === 'POST' && url.pathname === '/api/catalogue/classic-search') {
+    try {
+      if (!applyRateLimit(request, response, classicSearchRateLimits)) return
+      const body = await readJson(request)
+      const query = typeof body?.query === 'string' ? body.query.trim() : ''
+      if (!query || query.length > 1_000) {
+        throw new HttpError(400, 'Une recherche de 1 000 caractères maximum est requise')
+      }
+
+      const current = catalogueStore.current()
+      const courses = searchCourses(current.search.courses, query).map((course) => ({
+        code: course.code,
+        title: course.officialData?.titleRaw || course.title || course.code,
+        offers: course.catalogueOffers,
+        sourceUrl: course.sourceUrl,
+        hasOpenSession: course.officialData?.hasOpenSession === true,
+        hasScheduledSession: course.officialData?.hasScheduledSession === true,
+      }))
+      sendJson(response, 200, { courses, catalogue: current.metadata })
+    } catch (error) {
+      if (error instanceof HttpError) {
+        sendJson(response, error.status, { error: error.message })
+      } else {
+        sendJson(response, 500, { error: 'Recherche classique indisponible' })
+      }
+    }
     return
   }
 
@@ -405,7 +436,7 @@ const server = http.createServer(async (request, response) => {
     return
   }
 
-  if (url.pathname === '/api/search' || url.pathname === '/api/pathway') {
+  if (url.pathname === '/api/search' || url.pathname === '/api/pathway' || url.pathname === '/api/catalogue/classic-search') {
     response.setHeader('Allow', 'POST')
     sendJson(response, 405, {
       error: 'Method Not Allowed',
