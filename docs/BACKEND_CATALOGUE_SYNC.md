@@ -76,6 +76,23 @@ sur l'hébergement avant activation. Ne jamais déplacer ni exposer la clé Open
 7. Vérifier `health`, l'égalité de l'empreinte avec Pages, puis le parcours navigateur.
    Une recherche IA réelle a un coût distinct et nécessite un suivi des tokens.
 
+### Contrôle avant toute mise à jour du service
+
+Vérifier dans le gestionnaire d’hébergement le répertoire et la commande qu’utilise
+le service. Comparer les fichiers exécutés à la révision Git de référence avant de
+copier une version. Si un écart existe, signaler son impact à l’opérateur et
+proposer une façon de préserver les adaptations avant de poursuivre.
+
+Si le service contient des adaptations absentes de Git, les inventorier et
+intégrer les changements nécessaires dans une branche de livraison vérifiable.
+Préparer la mise à jour et le retour arrière à partir de cette branche. Garder
+la configuration et les sauvegardes hors du dépôt.
+
+Après redémarrage, vérifier la santé du service et la recherche classique
+`POST /api/catalogue/classic-search` avec une requête connue. Comparer la liste
+obtenue aux résultats du Catalogue pour le même snapshot. Vérifier ce point avant
+de mettre à jour un client qui dépend de cette route.
+
 Les recherches de développement et les runners historiques restent sur le snapshot
 embarqué par défaut. Ne pas activer la synchronisation pendant un benchmark gelé.
 
