@@ -1,19 +1,19 @@
 # Rapport d’import du catalogue officiel
 
-- Date du snapshot : 2026-12-04
+- Date du snapshot : 2026-12-09
 - URL source : https://outils.ge.ch/referentiel/formation/CatalogueDescription/
-- Durée totale de l’import : 140.6 secondes
-- Taille du JSON final : 2.12 Mio (2217923 octets)
-- Empreinte SHA-256 du snapshot : `20dfb1197ce475f940f669a5faea52110f9754413f7fc11b57d9fc66efd1ee56`
+- Durée totale de l’import : 116.7 secondes
+- Taille du JSON final : 2.11 Mio (2215760 octets)
+- Empreinte SHA-256 du snapshot : `4aec7b8c93c423712f72e76e2a0ce88d5dea2458b867c88336b68593de8e9afd`
 
 ## Synthèse
 
-- Occurrences détectées dans l’index : 1634
-- Codes uniques : 1079
-- Occurrences éliminées par déduplication : 555
-- Formations présentes dans plusieurs offres : 285
+- Occurrences détectées dans l’index : 1632
+- Codes uniques : 1078
+- Occurrences éliminées par déduplication : 554
+- Formations présentes dans plusieurs offres : 284
 - Nombre maximal d’offres pour une formation : 5
-- Fiches récupérées avec succès : 1079
+- Fiches récupérées avec succès : 1078
 - Fiches indisponibles : 0
 
 ## Comparaison avec le snapshot officiel
@@ -23,10 +23,10 @@ Les ajouts, suppressions et modifications sont des évolutions métier à examin
 | Indicateur | Valeur |
 | --- | ---: |
 | Cours dans le snapshot officiel | 1079 |
-| Cours dans le candidat | 1079 |
+| Cours dans le candidat | 1078 |
 | Cours ajoutés | 0 |
-| Cours supprimés | 0 |
-| Cours modifiés | 4 |
+| Cours supprimés | 1 |
+| Cours modifiés | 13 |
 | Cours dont les offres ont changé | 0 |
 | Anomalies techniques | 0 |
 
@@ -36,16 +36,27 @@ Aucun cours ajouté.
 
 ### Cours supprimés
 
-Aucun cours supprimé.
+| Code | Intitulé | Offres | Entité | Domaine |
+| --- | --- | --- | --- | --- |
+| EP-1053 | Éditer et relier un livre avec les moyens du bord CM | DIP-EP - Offre de formation de l'enseignement primaire<br>DIP-OMP - Offre formation de l'OMP | DGEO/SRH/Secteur de la formation continue EO | Arts |
 
 ### Cours modifiés — champs visibles ou utilisés
 
 | Code | Intitulé candidat | Changements |
 | --- | --- | --- |
-| EP-088EVEN | Prévention numérique 7P-8P : atelier Action Innocence | `hasOpenSession` : « false » → « true » |
-| SEM-P1575 | EP-OMP / Découvrir l'intelligence artificielle / Formation hybride / NOUVEAU | `hasOpenSession` : « true » → « false » |
-| SEM1081 | Planifier et piloter un projet | `hasOpenSession` : « true » → « false » |
-| SEM1201 | Hermes Edition 2022: bases | `hasOpenSession` : « true » → « false » |
+| EP-017MDAS | Premiers secours MDAS en salle d'éducation physique | `titleRaw` : « Recyclage massage cardiaque BLS-AED » → « Premiers secours MDAS en salle d'éducation physique » |
+| EP-266EVEN | Dans la peau de scientifiques | `hasOpenSession` : « true » → « false » |
+| EP-580 | Initiation à l'observation et à la détermination des oiseaux communs avec une classe | `hasOpenSession` : « false » → « true » |
+| FP008 | CCII - Séminaire | `hasOpenSession` : « false » → « true » |
+| FP009 | CCII - Cours tactique | `hasOpenSession` : « false » → « true » |
+| FP021 | Les Levées de corps | `hasOpenSession` : « true » → « false » |
+| FP122 | FOCO TIR des Cadres | `hasOpenSession` : « false » → « true » |
+| FP250 | Formation continue Sentinelle milicien/ne | `hasOpenSession` : « true » → « false » |
+| OMP-002MER | Ateliers Primaire MER de Français | `hasOpenSession` : « true » → « false » |
+| OMP-003MER | Ateliers SI & SII MER de Français | `hasOpenSession` : « true » → « false » |
+| OMP-108 | Appropriation des nouveaux moyens d'enseignement de français - enseignement spécialisé primaire | `hasOpenSession` : « true » → « false » |
+| OMP-109 | Appropriation des nouveaux moyens d'enseignement de français - enseignement spécialisé secondaire | `hasOpenSession` : « true » → « false » |
+| PJ-0068 | Sensibilisation à la sécurité du système d'information | `hasOpenSession` : « true » → « false » |
 
 ### Cours modifiés — champs descriptifs longs
 
@@ -95,9 +106,9 @@ Ces signaux sont informatifs et non bloquants. Ils ne modifient ni le ciblage ni
 | DF-OPE - L'offre de formation de l'OPE | 168 | 168 |
 | DIP - Service de la formation DRH-DIP | 6 | 6 |
 | DIP-CO - Offre de formation du Cycle d'orientation | 216 | 216 |
-| DIP-EP - Offre de formation de l'enseignement primaire | 323 | 323 |
+| DIP-EP - Offre de formation de l'enseignement primaire | 322 | 322 |
 | DIP-ES II - Offre de formation de l'ES II | 235 | 235 |
-| DIP-OMP - Offre formation de l'OMP | 228 | 228 |
+| DIP-OMP - Offre formation de l'OMP | 227 | 227 |
 | DIP-SEM - Offre de formation du Service Écoles-Médias | 143 | 143 |
 | POLICE - CFPS - Centre de Formation de la Police | 190 | 190 |
 | Pouvoir Judiciaire - Offre de formation du Pouvoir judiciaire | 55 | 55 |
@@ -106,17 +117,17 @@ Ces signaux sont informatifs et non bloquants. Ils ne modifient ni le ciblage ni
 
 | Champ | Présent | Pourcentage |
 | --- | ---: | ---: |
-| `organizingEntityRaw` | 1079/1079 | 100.0 % |
-| `domainRaw` | 1079/1079 | 100.0 % |
-| `themeRaw` | 999/1079 | 92.6 % |
-| `publicRaw` | 961/1079 | 89.1 % |
-| `durationRaw` | 1059/1079 | 98.1 % |
-| `targetAudienceRaw` | 962/1079 | 89.2 % |
-| `generalInformationRaw` | 530/1079 | 49.1 % |
-| `objectivesRaw` | 1024/1079 | 94.9 % |
-| `contentRaw` | 937/1079 | 86.8 % |
-| `prerequisitesRaw` | 374/1079 | 34.7 % |
-| `additionalInformationRaw` | 323/1079 | 29.9 % |
+| `organizingEntityRaw` | 1078/1078 | 100.0 % |
+| `domainRaw` | 1078/1078 | 100.0 % |
+| `themeRaw` | 998/1078 | 92.6 % |
+| `publicRaw` | 960/1078 | 89.1 % |
+| `durationRaw` | 1058/1078 | 98.1 % |
+| `targetAudienceRaw` | 961/1078 | 89.1 % |
+| `generalInformationRaw` | 530/1078 | 49.2 % |
+| `objectivesRaw` | 1023/1078 | 94.9 % |
+| `contentRaw` | 936/1078 | 86.8 % |
+| `prerequisitesRaw` | 374/1078 | 34.7 % |
+| `additionalInformationRaw` | 323/1078 | 30.0 % |
 
 ### Correspondance des libellés officiels
 
@@ -157,12 +168,12 @@ Ces sections n’ont pas été copiées car elles contenaient une adresse élect
 
 - OCD001E — Informations complémentaires (`additionalInformationRaw`)
 - TRT700 — Informations complémentaires (`additionalInformationRaw`)
-- TRT701 — Informations complémentaires (`additionalInformationRaw`)
 - TRT702 — Informations complémentaires (`additionalInformationRaw`)
 - TRT703 — Informations complémentaires (`additionalInformationRaw`)
+- TRT701 — Informations complémentaires (`additionalInformationRaw`)
 - SFIN-001 — Généralités (`generalInformationRaw`)
-- SFIN-002 — Généralités (`generalInformationRaw`)
 - SFIN-003 — Généralités (`generalInformationRaw`)
+- SFIN-002 — Généralités (`generalInformationRaw`)
 - TRT011 — Informations complémentaires (`additionalInformationRaw`)
 - TRT012 — Informations complémentaires (`additionalInformationRaw`)
 - TRT023 — Informations complémentaires (`additionalInformationRaw`)
@@ -201,7 +212,7 @@ Les contrôles structurels sont réussis. Toute intégration dans l’applicatio
 
 ## Promotion
 
-- Date et heure de promotion : 2026-12-04T05:08:27.592Z
-- Snapshot candidat validé : 2026-12-04
-- Empreinte SHA-256 : `20dfb1197ce475f940f669a5faea52110f9754413f7fc11b57d9fc66efd1ee56`
+- Date et heure de promotion : 2026-12-09T17:50:02.579Z
+- Snapshot candidat validé : 2026-12-09
+- Empreinte SHA-256 : `4aec7b8c93c423712f72e76e2a0ce88d5dea2458b867c88336b68593de8e9afd`
 - Promotion manuelle confirmée.
