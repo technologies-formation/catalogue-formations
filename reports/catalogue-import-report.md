@@ -1,10 +1,10 @@
 # Rapport d’import du catalogue officiel
 
-- Date du snapshot : 2026-12-10
+- Date du snapshot : 2026-12-11
 - URL source : https://outils.ge.ch/referentiel/formation/CatalogueDescription/
-- Durée totale de l’import : 128.2 secondes
-- Taille du JSON final : 2.11 Mio (2215762 octets)
-- Empreinte SHA-256 du snapshot : `5bb677ece18537dfca1d2365119c8cff47e534e3c64911caabaac9469797b990`
+- Durée totale de l’import : 134.6 secondes
+- Taille du JSON final : 2.11 Mio (2216296 octets)
+- Empreinte SHA-256 du snapshot : `3cefeac9e3a6b9546886a6664ead23eaec3042b5d83410ea226a0abf638f0b0b`
 
 ## Synthèse
 
@@ -42,12 +42,14 @@ Aucun cours supprimé.
 
 | Code | Intitulé candidat | Changements |
 | --- | --- | --- |
-| FP122 | FOCO TIR des Cadres | `hasOpenSession` : « true » → « false » |
-| FP204 | PST - Corps - Base | `hasOpenSession` : « true » → « false » |
+| CO-017MDAS | Premiers secours en salle d'éducation physique | `titleRaw` : « Recyclage massage cardiaque BLS-AED » → « Premiers secours en salle d'éducation physique » |
 
 ### Cours modifiés — champs descriptifs longs
 
-Aucun champ descriptif long n’a changé.
+| Code | Intitulé candidat | Champs modifiés |
+| --- | --- | --- |
+| CO-017MDAS | Premiers secours en salle d'éducation physique | `objectivesRaw`, `contentRaw` |
+| EP-017MDAS | Premiers secours MDAS en salle d'éducation physique | `objectivesRaw`, `contentRaw` |
 
 ### Changements d’offres
 
@@ -160,8 +162,8 @@ Ces sections n’ont pas été copiées car elles contenaient une adresse élect
 - TRT703 — Informations complémentaires (`additionalInformationRaw`)
 - SFIN-001 — Généralités (`generalInformationRaw`)
 - SFIN-002 — Généralités (`generalInformationRaw`)
-- SFIN-003 — Généralités (`generalInformationRaw`)
 - TRT011 — Informations complémentaires (`additionalInformationRaw`)
+- SFIN-003 — Généralités (`generalInformationRaw`)
 - TRT012 — Informations complémentaires (`additionalInformationRaw`)
 - TRT023 — Informations complémentaires (`additionalInformationRaw`)
 - TRT024 — Informations complémentaires (`additionalInformationRaw`)
@@ -199,7 +201,7 @@ Les contrôles structurels sont réussis. Toute intégration dans l’applicatio
 
 ## Promotion
 
-- Date et heure de promotion : 2026-12-10T19:30:48.957Z
-- Snapshot candidat validé : 2026-12-10
-- Empreinte SHA-256 : `5bb677ece18537dfca1d2365119c8cff47e534e3c64911caabaac9469797b990`
+- Date et heure de promotion : 2026-12-11T20:44:21.772Z
+- Snapshot candidat validé : 2026-12-11
+- Empreinte SHA-256 : `3cefeac9e3a6b9546886a6664ead23eaec3042b5d83410ea226a0abf638f0b0b`
 - Promotion manuelle confirmée.
