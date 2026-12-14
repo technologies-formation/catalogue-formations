@@ -1,19 +1,19 @@
 # Rapport d’import du catalogue officiel
 
-- Date du snapshot : 2026-12-11
+- Date du snapshot : 2026-12-14
 - URL source : https://outils.ge.ch/referentiel/formation/CatalogueDescription/
-- Durée totale de l’import : 134.6 secondes
-- Taille du JSON final : 2.11 Mio (2216296 octets)
-- Empreinte SHA-256 du snapshot : `3cefeac9e3a6b9546886a6664ead23eaec3042b5d83410ea226a0abf638f0b0b`
+- Durée totale de l’import : 138.4 secondes
+- Taille du JSON final : 2.12 Mio (2218345 octets)
+- Empreinte SHA-256 du snapshot : `f8c06cf5ce873d07463e21287bd79e1e10bfeef3b0ffe94236a161b715c7db79`
 
 ## Synthèse
 
-- Occurrences détectées dans l’index : 1632
-- Codes uniques : 1078
+- Occurrences détectées dans l’index : 1633
+- Codes uniques : 1079
 - Occurrences éliminées par déduplication : 554
 - Formations présentes dans plusieurs offres : 284
 - Nombre maximal d’offres pour une formation : 5
-- Fiches récupérées avec succès : 1078
+- Fiches récupérées avec succès : 1079
 - Fiches indisponibles : 0
 
 ## Comparaison avec le snapshot officiel
@@ -23,16 +23,18 @@ Les ajouts, suppressions et modifications sont des évolutions métier à examin
 | Indicateur | Valeur |
 | --- | ---: |
 | Cours dans le snapshot officiel | 1078 |
-| Cours dans le candidat | 1078 |
-| Cours ajoutés | 0 |
+| Cours dans le candidat | 1079 |
+| Cours ajoutés | 1 |
 | Cours supprimés | 0 |
-| Cours modifiés | 2 |
+| Cours modifiés | 5 |
 | Cours dont les offres ont changé | 0 |
 | Anomalies techniques | 0 |
 
 ### Cours ajoutés
 
-Aucun cours ajouté.
+| Code | Intitulé | Offres | Entité | Domaine |
+| --- | --- | --- | --- | --- |
+| S2-240 | Littérature et féminisme au moyen âge | DIP-ES II - Offre de formation de l'ES II | Direction générale de l'enseig. secondaire II | Langues |
 
 ### Cours supprimés
 
@@ -42,14 +44,15 @@ Aucun cours supprimé.
 
 | Code | Intitulé candidat | Changements |
 | --- | --- | --- |
-| CO-017MDAS | Premiers secours en salle d'éducation physique | `titleRaw` : « Recyclage massage cardiaque BLS-AED » → « Premiers secours en salle d'éducation physique » |
+| EP-095EVEN | Table ronde : Enseigner au cycle élémentaire | `hasOpenSession` : « true » → « false » |
+| FP501 | FOCO SecuPers - Corps - M1 | `hasOpenSession` : « true » → « false » |
+| FP503 | FOCO SecuPers - Corps - M3 | `hasOpenSession` : « true » → « false » |
+| OMP-039 | Autisme et enseignement structuré suivant le TEACCH Programme | `hasOpenSession` : « true » → « false » |
+| TRT1006 | Excel 365 Mise en forme avancée | `hasOpenSession` : « true » → « false » |
 
 ### Cours modifiés — champs descriptifs longs
 
-| Code | Intitulé candidat | Champs modifiés |
-| --- | --- | --- |
-| CO-017MDAS | Premiers secours en salle d'éducation physique | `objectivesRaw`, `contentRaw` |
-| EP-017MDAS | Premiers secours MDAS en salle d'éducation physique | `objectivesRaw`, `contentRaw` |
+Aucun champ descriptif long n’a changé.
 
 ### Changements d’offres
 
@@ -96,7 +99,7 @@ Ces signaux sont informatifs et non bloquants. Ils ne modifient ni le ciblage ni
 | DIP - Service de la formation DRH-DIP | 6 | 6 |
 | DIP-CO - Offre de formation du Cycle d'orientation | 216 | 216 |
 | DIP-EP - Offre de formation de l'enseignement primaire | 322 | 322 |
-| DIP-ES II - Offre de formation de l'ES II | 235 | 235 |
+| DIP-ES II - Offre de formation de l'ES II | 236 | 236 |
 | DIP-OMP - Offre formation de l'OMP | 227 | 227 |
 | DIP-SEM - Offre de formation du Service Écoles-Médias | 143 | 143 |
 | POLICE - CFPS - Centre de Formation de la Police | 190 | 190 |
@@ -106,17 +109,17 @@ Ces signaux sont informatifs et non bloquants. Ils ne modifient ni le ciblage ni
 
 | Champ | Présent | Pourcentage |
 | --- | ---: | ---: |
-| `organizingEntityRaw` | 1078/1078 | 100.0 % |
-| `domainRaw` | 1078/1078 | 100.0 % |
-| `themeRaw` | 998/1078 | 92.6 % |
-| `publicRaw` | 960/1078 | 89.1 % |
-| `durationRaw` | 1058/1078 | 98.1 % |
-| `targetAudienceRaw` | 961/1078 | 89.1 % |
-| `generalInformationRaw` | 530/1078 | 49.2 % |
-| `objectivesRaw` | 1023/1078 | 94.9 % |
-| `contentRaw` | 936/1078 | 86.8 % |
-| `prerequisitesRaw` | 374/1078 | 34.7 % |
-| `additionalInformationRaw` | 323/1078 | 30.0 % |
+| `organizingEntityRaw` | 1079/1079 | 100.0 % |
+| `domainRaw` | 1079/1079 | 100.0 % |
+| `themeRaw` | 999/1079 | 92.6 % |
+| `publicRaw` | 961/1079 | 89.1 % |
+| `durationRaw` | 1059/1079 | 98.1 % |
+| `targetAudienceRaw` | 962/1079 | 89.2 % |
+| `generalInformationRaw` | 530/1079 | 49.1 % |
+| `objectivesRaw` | 1024/1079 | 94.9 % |
+| `contentRaw` | 937/1079 | 86.8 % |
+| `prerequisitesRaw` | 374/1079 | 34.7 % |
+| `additionalInformationRaw` | 324/1079 | 30.0 % |
 
 ### Correspondance des libellés officiels
 
@@ -156,19 +159,19 @@ Libellés de blocs observés : `Contenu`, `Détails de l'inscription`, `Généra
 Ces sections n’ont pas été copiées car elles contenaient une adresse électronique ou un numéro de téléphone.
 
 - OCD001E — Informations complémentaires (`additionalInformationRaw`)
-- TRT700 — Informations complémentaires (`additionalInformationRaw`)
 - TRT701 — Informations complémentaires (`additionalInformationRaw`)
-- TRT702 — Informations complémentaires (`additionalInformationRaw`)
+- TRT700 — Informations complémentaires (`additionalInformationRaw`)
 - TRT703 — Informations complémentaires (`additionalInformationRaw`)
-- SFIN-001 — Généralités (`generalInformationRaw`)
+- TRT702 — Informations complémentaires (`additionalInformationRaw`)
 - SFIN-002 — Généralités (`generalInformationRaw`)
-- TRT011 — Informations complémentaires (`additionalInformationRaw`)
+- SFIN-001 — Généralités (`generalInformationRaw`)
 - SFIN-003 — Généralités (`generalInformationRaw`)
 - TRT012 — Informations complémentaires (`additionalInformationRaw`)
+- TRT011 — Informations complémentaires (`additionalInformationRaw`)
 - TRT023 — Informations complémentaires (`additionalInformationRaw`)
 - TRT024 — Informations complémentaires (`additionalInformationRaw`)
-- EP-372FEX — Généralités (`generalInformationRaw`)
 - EP-373FEX — Généralités (`generalInformationRaw`)
+- EP-372FEX — Généralités (`generalInformationRaw`)
 - CO-1172HES — Contenu (`contentRaw`)
 - S2-301 — Informations complémentaires (`additionalInformationRaw`)
 - EP-002ANG — Pré-requis (`prerequisitesRaw`)
@@ -176,8 +179,8 @@ Ces sections n’ont pas été copiées car elles contenaient une adresse élect
 - FP208 — Généralités (`generalInformationRaw`)
 - FP209 — Généralités (`generalInformationRaw`)
 - FP210 — Généralités (`generalInformationRaw`)
-- FP217 — Généralités (`generalInformationRaw`)
 - FP218 — Généralités (`generalInformationRaw`)
+- FP217 — Généralités (`generalInformationRaw`)
 
 ## Erreurs de récupération
 
@@ -201,7 +204,7 @@ Les contrôles structurels sont réussis. Toute intégration dans l’applicatio
 
 ## Promotion
 
-- Date et heure de promotion : 2026-12-11T20:44:21.772Z
-- Snapshot candidat validé : 2026-12-11
-- Empreinte SHA-256 : `3cefeac9e3a6b9546886a6664ead23eaec3042b5d83410ea226a0abf638f0b0b`
+- Date et heure de promotion : 2026-12-14T20:42:29.538Z
+- Snapshot candidat validé : 2026-12-14
+- Empreinte SHA-256 : `f8c06cf5ce873d07463e21287bd79e1e10bfeef3b0ffe94236a161b715c7db79`
 - Promotion manuelle confirmée.
