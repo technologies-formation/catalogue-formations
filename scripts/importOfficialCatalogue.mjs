@@ -793,7 +793,12 @@ function buildReport(context) {
 }
 
 export function auditGeneratedText(snapshotText, reportText) {
-  const combined = `${snapshotText}\n${reportText}`
+  const snapshotHash = createHash('sha256').update(snapshotText).digest('hex')
+  const expectedHashLine = `- Empreinte SHA-256 du snapshot : \`${snapshotHash}\``
+  const reportLines = reportText.split('\n')
+  const hashLineIndex = reportLines.indexOf(expectedHashLine)
+  if (hashLineIndex !== -1) reportLines.splice(hashLineIndex, 1)
+  const combined = `${snapshotText}\n${reportLines.join('\n')}`
   const checks = [
     ['chemin Windows personnel', /[A-Z]:\\Users\\/i],
     ['clé privée', /-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----/i],

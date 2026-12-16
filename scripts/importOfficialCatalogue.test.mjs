@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
 import test from 'node:test'
 import { officialCourseSamples } from '../src/data/officialCourseSamples.js'
 import {
@@ -31,6 +32,17 @@ test('l’audit final bloque les coordonnées résiduelles dans tout champ gén�
   assert.deepEqual(auditGeneratedText('{"organizer":"formation@example.ch"}', ''), ['adresse électronique'])
   assert.deepEqual(auditGeneratedText('{"otherField":"079 123 45 67"}', ''), ['numéro de téléphone'])
   assert.deepEqual(auditGeneratedText('', 'Téléphone : 0041 791 23 45 67'), ['numéro de téléphone'])
+})
+
+test('l’audit ignore uniquement la ligne exacte de l’empreinte calculée', () => {
+  const snapshot = JSON.stringify([{ code: 'TEST-9' }])
+  const hash = createHash('sha256').update(snapshot).digest('hex')
+  const hashLine = `- Empreinte SHA-256 du snapshot : \`${hash}\``
+
+  assert.deepEqual(auditGeneratedText(snapshot, hashLine), [])
+  assert.deepEqual(auditGeneratedText(snapshot, `${hashLine}\nContact : 079 123 45 67`), ['numéro de téléphone'])
+  assert.deepEqual(auditGeneratedText(snapshot, `${hashLine} 079 123 45 67`), ['numéro de téléphone'])
+  assert.deepEqual(auditGeneratedText('[]', hashLine), ['numéro de téléphone'])
 })
 
 test('l’audit final accepte les valeurs numériques métier non téléphoniques', () => {
