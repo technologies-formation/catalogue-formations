@@ -1,19 +1,19 @@
 # Rapport d’import du catalogue officiel
 
-- Date du snapshot : 2026-12-14
+- Date du snapshot : 2026-12-16
 - URL source : https://outils.ge.ch/referentiel/formation/CatalogueDescription/
-- Durée totale de l’import : 138.4 secondes
-- Taille du JSON final : 2.12 Mio (2218345 octets)
-- Empreinte SHA-256 du snapshot : `f8c06cf5ce873d07463e21287bd79e1e10bfeef3b0ffe94236a161b715c7db79`
+- Durée totale de l’import : 142.1 secondes
+- Taille du JSON final : 2.12 Mio (2220887 octets)
+- Empreinte SHA-256 du snapshot : `b31a5decdd2f4bafe9ab7bf23d68d42300597a0ccd7c0f18c39ec94ebc2a359b`
 
 ## Synthèse
 
-- Occurrences détectées dans l’index : 1633
-- Codes uniques : 1079
+- Occurrences détectées dans l’index : 1634
+- Codes uniques : 1080
 - Occurrences éliminées par déduplication : 554
 - Formations présentes dans plusieurs offres : 284
 - Nombre maximal d’offres pour une formation : 5
-- Fiches récupérées avec succès : 1079
+- Fiches récupérées avec succès : 1080
 - Fiches indisponibles : 0
 
 ## Comparaison avec le snapshot officiel
@@ -22,11 +22,11 @@ Les ajouts, suppressions et modifications sont des évolutions métier à examin
 
 | Indicateur | Valeur |
 | --- | ---: |
-| Cours dans le snapshot officiel | 1078 |
-| Cours dans le candidat | 1079 |
+| Cours dans le snapshot officiel | 1079 |
+| Cours dans le candidat | 1080 |
 | Cours ajoutés | 1 |
 | Cours supprimés | 0 |
-| Cours modifiés | 5 |
+| Cours modifiés | 6 |
 | Cours dont les offres ont changé | 0 |
 | Anomalies techniques | 0 |
 
@@ -34,7 +34,7 @@ Les ajouts, suppressions et modifications sont des évolutions métier à examin
 
 | Code | Intitulé | Offres | Entité | Domaine |
 | --- | --- | --- | --- | --- |
-| S2-240 | Littérature et féminisme au moyen âge | DIP-ES II - Offre de formation de l'ES II | Direction générale de l'enseig. secondaire II | Langues |
+| OCD457 | Formation continue pour les coaches de la pratique - module 4: Entretiens de coaching difficiles | Détention - Offre de formation de l'OCD | Centre de formation de l'OCD | Formateurs |
 
 ### Cours supprimés
 
@@ -44,11 +44,12 @@ Aucun cours supprimé.
 
 | Code | Intitulé candidat | Changements |
 | --- | --- | --- |
-| EP-095EVEN | Table ronde : Enseigner au cycle élémentaire | `hasOpenSession` : « true » → « false » |
-| FP501 | FOCO SecuPers - Corps - M1 | `hasOpenSession` : « true » → « false » |
-| FP503 | FOCO SecuPers - Corps - M3 | `hasOpenSession` : « true » → « false » |
-| OMP-039 | Autisme et enseignement structuré suivant le TEACCH Programme | `hasOpenSession` : « true » → « false » |
-| TRT1006 | Excel 365 Mise en forme avancée | `hasOpenSession` : « true » → « false » |
+| CO-01646 | À quels risques sommes-nous exposés à Genève ? | `hasOpenSession` : « false » → « true » |
+| CO-01652 | Plus jamais peur d'écrire II | `hasOpenSession` : « false » → « true » |
+| CO-01657 | Initiation aux arts du combat/jeux de lutte (module 2) | `hasOpenSession` : « false » → « true » |
+| CO-01708 | Ecrire pour apprendre en biologie. Quels écrits, quelle progressivité pour quelles démarches ? | `hasOpenSession` : « false » → « true » |
+| EP-979 | Créer et relier un livre avec les moyens du bord (CE) | `hasOpenSession` : « false » → « true » |
+| S2-553 | W3 : Maîtriser le prompt : dialoguer avec l'IA sans perdre son intention pédagogique | `hasOpenSession` : « true » → « false » |
 
 ### Cours modifiés — champs descriptifs longs
 
@@ -94,7 +95,7 @@ Ces signaux sont informatifs et non bloquants. Ils ne modifient ni le ciblage ni
 
 | Offre | Occurrences | Formations uniques |
 | --- | ---: | ---: |
-| Détention - Offre de formation de l'OCD | 70 | 70 |
+| Détention - Offre de formation de l'OCD | 71 | 71 |
 | DF-OPE - L'offre de formation de l'OPE | 168 | 168 |
 | DIP - Service de la formation DRH-DIP | 6 | 6 |
 | DIP-CO - Offre de formation du Cycle d'orientation | 216 | 216 |
@@ -109,17 +110,17 @@ Ces signaux sont informatifs et non bloquants. Ils ne modifient ni le ciblage ni
 
 | Champ | Présent | Pourcentage |
 | --- | ---: | ---: |
-| `organizingEntityRaw` | 1079/1079 | 100.0 % |
-| `domainRaw` | 1079/1079 | 100.0 % |
-| `themeRaw` | 999/1079 | 92.6 % |
-| `publicRaw` | 961/1079 | 89.1 % |
-| `durationRaw` | 1059/1079 | 98.1 % |
-| `targetAudienceRaw` | 962/1079 | 89.2 % |
-| `generalInformationRaw` | 530/1079 | 49.1 % |
-| `objectivesRaw` | 1024/1079 | 94.9 % |
-| `contentRaw` | 937/1079 | 86.8 % |
-| `prerequisitesRaw` | 374/1079 | 34.7 % |
-| `additionalInformationRaw` | 324/1079 | 30.0 % |
+| `organizingEntityRaw` | 1080/1080 | 100.0 % |
+| `domainRaw` | 1080/1080 | 100.0 % |
+| `themeRaw` | 999/1080 | 92.5 % |
+| `publicRaw` | 962/1080 | 89.1 % |
+| `durationRaw` | 1060/1080 | 98.1 % |
+| `targetAudienceRaw` | 963/1080 | 89.2 % |
+| `generalInformationRaw` | 531/1080 | 49.2 % |
+| `objectivesRaw` | 1025/1080 | 94.9 % |
+| `contentRaw` | 938/1080 | 86.9 % |
+| `prerequisitesRaw` | 374/1080 | 34.6 % |
+| `additionalInformationRaw` | 325/1080 | 30.1 % |
 
 ### Correspondance des libellés officiels
 
@@ -159,19 +160,19 @@ Libellés de blocs observés : `Contenu`, `Détails de l'inscription`, `Généra
 Ces sections n’ont pas été copiées car elles contenaient une adresse électronique ou un numéro de téléphone.
 
 - OCD001E — Informations complémentaires (`additionalInformationRaw`)
-- TRT701 — Informations complémentaires (`additionalInformationRaw`)
 - TRT700 — Informations complémentaires (`additionalInformationRaw`)
-- TRT703 — Informations complémentaires (`additionalInformationRaw`)
+- TRT701 — Informations complémentaires (`additionalInformationRaw`)
 - TRT702 — Informations complémentaires (`additionalInformationRaw`)
-- SFIN-002 — Généralités (`generalInformationRaw`)
+- TRT703 — Informations complémentaires (`additionalInformationRaw`)
 - SFIN-001 — Généralités (`generalInformationRaw`)
 - SFIN-003 — Généralités (`generalInformationRaw`)
-- TRT012 — Informations complémentaires (`additionalInformationRaw`)
+- SFIN-002 — Généralités (`generalInformationRaw`)
 - TRT011 — Informations complémentaires (`additionalInformationRaw`)
+- TRT012 — Informations complémentaires (`additionalInformationRaw`)
 - TRT023 — Informations complémentaires (`additionalInformationRaw`)
 - TRT024 — Informations complémentaires (`additionalInformationRaw`)
-- EP-373FEX — Généralités (`generalInformationRaw`)
 - EP-372FEX — Généralités (`generalInformationRaw`)
+- EP-373FEX — Généralités (`generalInformationRaw`)
 - CO-1172HES — Contenu (`contentRaw`)
 - S2-301 — Informations complémentaires (`additionalInformationRaw`)
 - EP-002ANG — Pré-requis (`prerequisitesRaw`)
@@ -179,8 +180,8 @@ Ces sections n’ont pas été copiées car elles contenaient une adresse élect
 - FP208 — Généralités (`generalInformationRaw`)
 - FP209 — Généralités (`generalInformationRaw`)
 - FP210 — Généralités (`generalInformationRaw`)
-- FP218 — Généralités (`generalInformationRaw`)
 - FP217 — Généralités (`generalInformationRaw`)
+- FP218 — Généralités (`generalInformationRaw`)
 
 ## Erreurs de récupération
 
@@ -204,7 +205,7 @@ Les contrôles structurels sont réussis. Toute intégration dans l’applicatio
 
 ## Promotion
 
-- Date et heure de promotion : 2026-12-14T20:42:29.538Z
-- Snapshot candidat validé : 2026-12-14
-- Empreinte SHA-256 : `f8c06cf5ce873d07463e21287bd79e1e10bfeef3b0ffe94236a161b715c7db79`
+- Date et heure de promotion : 2026-12-16T00:14:17.970Z
+- Snapshot candidat validé : 2026-12-16
+- Empreinte SHA-256 : `b31a5decdd2f4bafe9ab7bf23d68d42300597a0ccd7c0f18c39ec94ebc2a359b`
 - Promotion manuelle confirmée.
