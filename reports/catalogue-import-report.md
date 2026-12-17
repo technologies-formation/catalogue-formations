@@ -1,10 +1,10 @@
 # Rapport d’import du catalogue officiel
 
-- Date du snapshot : 2026-12-16
+- Date du snapshot : 2026-12-17
 - URL source : https://outils.ge.ch/referentiel/formation/CatalogueDescription/
-- Durée totale de l’import : 142.1 secondes
-- Taille du JSON final : 2.12 Mio (2220887 octets)
-- Empreinte SHA-256 du snapshot : `b31a5decdd2f4bafe9ab7bf23d68d42300597a0ccd7c0f18c39ec94ebc2a359b`
+- Durée totale de l’import : 130.8 secondes
+- Taille du JSON final : 2.12 Mio (2220762 octets)
+- Empreinte SHA-256 du snapshot : `2c9f788acc4c0731d90d0b26f71e0d70ad0e40a5bc5f2fed4df25654d3aed6a0`
 
 ## Synthèse
 
@@ -22,19 +22,17 @@ Les ajouts, suppressions et modifications sont des évolutions métier à examin
 
 | Indicateur | Valeur |
 | --- | ---: |
-| Cours dans le snapshot officiel | 1079 |
+| Cours dans le snapshot officiel | 1080 |
 | Cours dans le candidat | 1080 |
-| Cours ajoutés | 1 |
+| Cours ajoutés | 0 |
 | Cours supprimés | 0 |
-| Cours modifiés | 6 |
+| Cours modifiés | 12 |
 | Cours dont les offres ont changé | 0 |
 | Anomalies techniques | 0 |
 
 ### Cours ajoutés
 
-| Code | Intitulé | Offres | Entité | Domaine |
-| --- | --- | --- | --- | --- |
-| OCD457 | Formation continue pour les coaches de la pratique - module 4: Entretiens de coaching difficiles | Détention - Offre de formation de l'OCD | Centre de formation de l'OCD | Formateurs |
+Aucun cours ajouté.
 
 ### Cours supprimés
 
@@ -44,16 +42,24 @@ Aucun cours supprimé.
 
 | Code | Intitulé candidat | Changements |
 | --- | --- | --- |
-| CO-01646 | À quels risques sommes-nous exposés à Genève ? | `hasOpenSession` : « false » → « true » |
-| CO-01652 | Plus jamais peur d'écrire II | `hasOpenSession` : « false » → « true » |
-| CO-01657 | Initiation aux arts du combat/jeux de lutte (module 2) | `hasOpenSession` : « false » → « true » |
-| CO-01708 | Ecrire pour apprendre en biologie. Quels écrits, quelle progressivité pour quelles démarches ? | `hasOpenSession` : « false » → « true » |
-| EP-979 | Créer et relier un livre avec les moyens du bord (CE) | `hasOpenSession` : « false » → « true » |
-| S2-553 | W3 : Maîtriser le prompt : dialoguer avec l'IA sans perdre son intention pédagogique | `hasOpenSession` : « true » → « false » |
+| FP090 | Techniques d'optimisation du potentiel (TOP) - Formation Sensibilisation TOP CADRES SUP | `targetAudienceRaw` : « Cadres Policiers Cadres Administratifs Pour les sessions dédiées tout personnel figurant sur l'organigramme du G7 » → « Cadres Policiers Cadres Administratifs »<br>`hasOpenSession` : « false » → « true » |
+| FP504 | FOCO SecuPers - Corps - M4 | `hasOpenSession` : « true » → « false » |
+| OMP-001CAA | Connaitre, comprendre et utiliser les outils de CAA développés pour l'OMP | `titleRaw` : « Connaitre ,comprendre et utiliser les outils de CAA développés pour l'OMP » → « Connaitre, comprendre et utiliser les outils de CAA développés pour l'OMP »<br>`hasOpenSession` : « true » → « false » |
+| S2-213 | Les genres dans la langue : qu'en faire dans l'enseignement de l'allemand ? | `hasOpenSession` : « true » → « false » |
+| S2-291 | Beurteilung von rezeptiven Sprachkompetenzen (Lese- und Hörverstehen) | `hasOpenSession` : « true » → « false » |
+| S2-292 | Beurteilung von produktiven Sprachkompetenzen (Schreiben und Sprechen) | `hasOpenSession` : « true » → « false » |
+| S2-434 | Evaluation HSE des risques au laboratoire (II) | `hasOpenSession` : « true » → « false » |
+| S2-590 | Modéliser le réel : le dialogue entre mathématiques et physique | `hasOpenSession` : « true » → « false » |
+| S2-845 | Métacogiter en classe : soutenir la planification, l'autocontrôle et l'autoévaluation chez les élèves en difficulté | `hasOpenSession` : « true » → « false » |
+| S2-920 | Contextes, difficultés et décrochage scolaires dans une école inclusive | `hasOpenSession` : « true » → « false » |
+| S2-921 | Besoins particuliers et différenciation de l'enseignement | `hasOpenSession` : « true » → « false » |
+| S2-EPS18 | Escalade : perfectionnement J+S | `hasOpenSession` : « true » → « false » |
 
 ### Cours modifiés — champs descriptifs longs
 
-Aucun champ descriptif long n’a changé.
+| Code | Intitulé candidat | Champs modifiés |
+| --- | --- | --- |
+| FP090 | Techniques d'optimisation du potentiel (TOP) - Formation Sensibilisation TOP CADRES SUP | `prerequisitesRaw` |
 
 ### Changements d’offres
 
@@ -161,15 +167,15 @@ Ces sections n’ont pas été copiées car elles contenaient une adresse élect
 
 - OCD001E — Informations complémentaires (`additionalInformationRaw`)
 - TRT700 — Informations complémentaires (`additionalInformationRaw`)
-- TRT701 — Informations complémentaires (`additionalInformationRaw`)
-- TRT702 — Informations complémentaires (`additionalInformationRaw`)
 - TRT703 — Informations complémentaires (`additionalInformationRaw`)
+- TRT702 — Informations complémentaires (`additionalInformationRaw`)
+- TRT701 — Informations complémentaires (`additionalInformationRaw`)
 - SFIN-001 — Généralités (`generalInformationRaw`)
 - SFIN-003 — Généralités (`generalInformationRaw`)
 - SFIN-002 — Généralités (`generalInformationRaw`)
 - TRT011 — Informations complémentaires (`additionalInformationRaw`)
-- TRT012 — Informations complémentaires (`additionalInformationRaw`)
 - TRT023 — Informations complémentaires (`additionalInformationRaw`)
+- TRT012 — Informations complémentaires (`additionalInformationRaw`)
 - TRT024 — Informations complémentaires (`additionalInformationRaw`)
 - EP-372FEX — Généralités (`generalInformationRaw`)
 - EP-373FEX — Généralités (`generalInformationRaw`)
@@ -180,8 +186,8 @@ Ces sections n’ont pas été copiées car elles contenaient une adresse élect
 - FP208 — Généralités (`generalInformationRaw`)
 - FP209 — Généralités (`generalInformationRaw`)
 - FP210 — Généralités (`generalInformationRaw`)
-- FP217 — Généralités (`generalInformationRaw`)
 - FP218 — Généralités (`generalInformationRaw`)
+- FP217 — Généralités (`generalInformationRaw`)
 
 ## Erreurs de récupération
 
@@ -205,7 +211,7 @@ Les contrôles structurels sont réussis. Toute intégration dans l’applicatio
 
 ## Promotion
 
-- Date et heure de promotion : 2026-12-16T00:14:17.970Z
-- Snapshot candidat validé : 2026-12-16
-- Empreinte SHA-256 : `b31a5decdd2f4bafe9ab7bf23d68d42300597a0ccd7c0f18c39ec94ebc2a359b`
+- Date et heure de promotion : 2026-12-17T10:55:27.726Z
+- Snapshot candidat validé : 2026-12-17
+- Empreinte SHA-256 : `2c9f788acc4c0731d90d0b26f71e0d70ad0e40a5bc5f2fed4df25654d3aed6a0`
 - Promotion manuelle confirmée.
