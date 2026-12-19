@@ -1,17 +1,17 @@
 # Rapport d’import du catalogue officiel
 
-- Date du snapshot : 2026-12-17
+- Date du snapshot : 2026-12-19
 - URL source : https://outils.ge.ch/referentiel/formation/CatalogueDescription/
-- Durée totale de l’import : 130.8 secondes
-- Taille du JSON final : 2.12 Mio (2220762 octets)
-- Empreinte SHA-256 du snapshot : `2c9f788acc4c0731d90d0b26f71e0d70ad0e40a5bc5f2fed4df25654d3aed6a0`
+- Durée totale de l’import : 137.8 secondes
+- Taille du JSON final : 2.12 Mio (2221169 octets)
+- Empreinte SHA-256 du snapshot : `3d4c431e3eb5a63c351ec5d17af32916f038c4c1491f583131f84a51917a9a6f`
 
 ## Synthèse
 
-- Occurrences détectées dans l’index : 1634
+- Occurrences détectées dans l’index : 1635
 - Codes uniques : 1080
-- Occurrences éliminées par déduplication : 554
-- Formations présentes dans plusieurs offres : 284
+- Occurrences éliminées par déduplication : 555
+- Formations présentes dans plusieurs offres : 285
 - Nombre maximal d’offres pour une formation : 5
 - Fiches récupérées avec succès : 1080
 - Fiches indisponibles : 0
@@ -24,42 +24,46 @@ Les ajouts, suppressions et modifications sont des évolutions métier à examin
 | --- | ---: |
 | Cours dans le snapshot officiel | 1080 |
 | Cours dans le candidat | 1080 |
-| Cours ajoutés | 0 |
-| Cours supprimés | 0 |
-| Cours modifiés | 12 |
+| Cours ajoutés | 1 |
+| Cours supprimés | 1 |
+| Cours modifiés | 11 |
 | Cours dont les offres ont changé | 0 |
 | Anomalies techniques | 0 |
 
 ### Cours ajoutés
 
-Aucun cours ajouté.
+| Code | Intitulé | Offres | Entité | Domaine |
+| --- | --- | --- | --- | --- |
+| SEM-10267 | EP-CO-ESII-OMP : LibreOffice Impress (cours avancé) / Formation autonome en ligne | DIP-ES II - Offre de formation de l'ES II<br>DIP-SEM - Offre de formation du Service Écoles-Médias | DIP-SEM / Secteur Formation | Médias, image, numérique |
 
 ### Cours supprimés
 
-Aucun cours supprimé.
+| Code | Intitulé | Offres | Entité | Domaine |
+| --- | --- | --- | --- | --- |
+| EP-095EVEN | Table ronde : Enseigner au cycle élémentaire | DIP-EP - Offre de formation de l'enseignement primaire | DGEO/SRH/Secteur de la formation continue EO | Capacités transversales |
 
 ### Cours modifiés — champs visibles ou utilisés
 
 | Code | Intitulé candidat | Changements |
 | --- | --- | --- |
-| FP090 | Techniques d'optimisation du potentiel (TOP) - Formation Sensibilisation TOP CADRES SUP | `targetAudienceRaw` : « Cadres Policiers Cadres Administratifs Pour les sessions dédiées tout personnel figurant sur l'organigramme du G7 » → « Cadres Policiers Cadres Administratifs »<br>`hasOpenSession` : « false » → « true » |
-| FP504 | FOCO SecuPers - Corps - M4 | `hasOpenSession` : « true » → « false » |
-| OMP-001CAA | Connaitre, comprendre et utiliser les outils de CAA développés pour l'OMP | `titleRaw` : « Connaitre ,comprendre et utiliser les outils de CAA développés pour l'OMP » → « Connaitre, comprendre et utiliser les outils de CAA développés pour l'OMP »<br>`hasOpenSession` : « true » → « false » |
-| S2-213 | Les genres dans la langue : qu'en faire dans l'enseignement de l'allemand ? | `hasOpenSession` : « true » → « false » |
-| S2-291 | Beurteilung von rezeptiven Sprachkompetenzen (Lese- und Hörverstehen) | `hasOpenSession` : « true » → « false » |
-| S2-292 | Beurteilung von produktiven Sprachkompetenzen (Schreiben und Sprechen) | `hasOpenSession` : « true » → « false » |
-| S2-434 | Evaluation HSE des risques au laboratoire (II) | `hasOpenSession` : « true » → « false » |
-| S2-590 | Modéliser le réel : le dialogue entre mathématiques et physique | `hasOpenSession` : « true » → « false » |
-| S2-845 | Métacogiter en classe : soutenir la planification, l'autocontrôle et l'autoévaluation chez les élèves en difficulté | `hasOpenSession` : « true » → « false » |
-| S2-920 | Contextes, difficultés et décrochage scolaires dans une école inclusive | `hasOpenSession` : « true » → « false » |
-| S2-921 | Besoins particuliers et différenciation de l'enseignement | `hasOpenSession` : « true » → « false » |
-| S2-EPS18 | Escalade : perfectionnement J+S | `hasOpenSession` : « true » → « false » |
+| CO-01646 | À quels risques sommes-nous exposés à Genève ? | `hasOpenSession` : « true » → « false » |
+| CO-01652 | Plus jamais peur d'écrire II | `hasOpenSession` : « true » → « false » |
+| CO-01657 | Initiation aux arts du combat/jeux de lutte (module 2) | `hasOpenSession` : « true » → « false » |
+| CO-01708 | Ecrire pour apprendre en biologie. Quels écrits, quelle progressivité pour quelles démarches ? | `hasOpenSession` : « true » → « false » |
+| DIP-008 | MiDip' - Lunchs thématiques pour les cadres du DIP | `hasOpenSession` : « false » → « true » |
+| FP502 | FOCO SecuPers - Corps - M2 | `hasOpenSession` : « true » → « false » |
+| SEM-P1534 | EP-OMP / Photographie argentique | `titleRaw` : « EP-OMP / Photographie argentique (UNIQUEMENT C2/7P-8P et DS) » → « EP-OMP / Photographie argentique »<br>`targetAudienceRaw` : « UNIQUEMENT pour les enseignant.e.s du primaire au cycle 2 (7P-8P) et division spécialisée (DS) » → « EP-ESI-ESII-OMP » |
+| SEM1121 | Management de la continuité des activités (MCA) | `targetAudienceRaw` : « Cette formation est exclusivement réservée aux collaboratrices et collaborateurs du Petit Etat - Toute personne (responsable de service, expert/e métier, etc.) devant réaliser ou participer à la réalisation d'un plan de continuité - Tout… » → « Cette formation est exclusivement réservée aux collaboratrices et collaborateurs du Petit Etat Plus particulièrement: - Toute personne (responsable de service, expert/e métier, etc.) devant réaliser ou participer à la réalisation d'un pl… » |
+| SEM1185 | La fabrique de la confiance : le management par les valeurs | `targetAudienceRaw` : « Formation réservée aux nouvelles et nouveaux managers » → « Toute personne nouvellement engagée ou promue à une fonction managériale impliquant une responsabilité d'encadrement au sein de l'État de Genève. » |
+| SEM1203 | Les entretiens managériaux | `targetAudienceRaw` : « Formation réservée aux nouvelles et nouveaux managers » → « Toute personne nouvellement engagée ou promue à une fonction managériale impliquant une responsabilité d'encadrement au sein de l'État de Genève. » |
+| SEM1213 | Comment entretenir le sens et la motivation dans son activité professionnelle | `hasOpenSession` : « false » → « true » |
 
 ### Cours modifiés — champs descriptifs longs
 
 | Code | Intitulé candidat | Champs modifiés |
 | --- | --- | --- |
-| FP090 | Techniques d'optimisation du potentiel (TOP) - Formation Sensibilisation TOP CADRES SUP | `prerequisitesRaw` |
+| SEM1185 | La fabrique de la confiance : le management par les valeurs | `generalInformationRaw`, `objectivesRaw`, `contentRaw` |
+| SEM1203 | Les entretiens managériaux | `generalInformationRaw`, `objectivesRaw`, `contentRaw` |
 
 ### Changements d’offres
 
@@ -105,10 +109,10 @@ Ces signaux sont informatifs et non bloquants. Ils ne modifient ni le ciblage ni
 | DF-OPE - L'offre de formation de l'OPE | 168 | 168 |
 | DIP - Service de la formation DRH-DIP | 6 | 6 |
 | DIP-CO - Offre de formation du Cycle d'orientation | 216 | 216 |
-| DIP-EP - Offre de formation de l'enseignement primaire | 322 | 322 |
-| DIP-ES II - Offre de formation de l'ES II | 236 | 236 |
+| DIP-EP - Offre de formation de l'enseignement primaire | 321 | 321 |
+| DIP-ES II - Offre de formation de l'ES II | 237 | 237 |
 | DIP-OMP - Offre formation de l'OMP | 227 | 227 |
-| DIP-SEM - Offre de formation du Service Écoles-Médias | 143 | 143 |
+| DIP-SEM - Offre de formation du Service Écoles-Médias | 144 | 144 |
 | POLICE - CFPS - Centre de Formation de la Police | 190 | 190 |
 | Pouvoir Judiciaire - Offre de formation du Pouvoir judiciaire | 55 | 55 |
 
@@ -121,8 +125,8 @@ Ces signaux sont informatifs et non bloquants. Ils ne modifient ni le ciblage ni
 | `themeRaw` | 999/1080 | 92.5 % |
 | `publicRaw` | 962/1080 | 89.1 % |
 | `durationRaw` | 1060/1080 | 98.1 % |
-| `targetAudienceRaw` | 963/1080 | 89.2 % |
-| `generalInformationRaw` | 531/1080 | 49.2 % |
+| `targetAudienceRaw` | 964/1080 | 89.3 % |
+| `generalInformationRaw` | 532/1080 | 49.3 % |
 | `objectivesRaw` | 1025/1080 | 94.9 % |
 | `contentRaw` | 938/1080 | 86.9 % |
 | `prerequisitesRaw` | 374/1080 | 34.6 % |
@@ -167,15 +171,15 @@ Ces sections n’ont pas été copiées car elles contenaient une adresse élect
 
 - OCD001E — Informations complémentaires (`additionalInformationRaw`)
 - TRT700 — Informations complémentaires (`additionalInformationRaw`)
-- TRT703 — Informations complémentaires (`additionalInformationRaw`)
-- TRT702 — Informations complémentaires (`additionalInformationRaw`)
 - TRT701 — Informations complémentaires (`additionalInformationRaw`)
+- TRT702 — Informations complémentaires (`additionalInformationRaw`)
+- TRT703 — Informations complémentaires (`additionalInformationRaw`)
 - SFIN-001 — Généralités (`generalInformationRaw`)
-- SFIN-003 — Généralités (`generalInformationRaw`)
 - SFIN-002 — Généralités (`generalInformationRaw`)
+- SFIN-003 — Généralités (`generalInformationRaw`)
 - TRT011 — Informations complémentaires (`additionalInformationRaw`)
-- TRT023 — Informations complémentaires (`additionalInformationRaw`)
 - TRT012 — Informations complémentaires (`additionalInformationRaw`)
+- TRT023 — Informations complémentaires (`additionalInformationRaw`)
 - TRT024 — Informations complémentaires (`additionalInformationRaw`)
 - EP-372FEX — Généralités (`generalInformationRaw`)
 - EP-373FEX — Généralités (`generalInformationRaw`)
@@ -186,8 +190,8 @@ Ces sections n’ont pas été copiées car elles contenaient une adresse élect
 - FP208 — Généralités (`generalInformationRaw`)
 - FP209 — Généralités (`generalInformationRaw`)
 - FP210 — Généralités (`generalInformationRaw`)
-- FP218 — Généralités (`generalInformationRaw`)
 - FP217 — Généralités (`generalInformationRaw`)
+- FP218 — Généralités (`generalInformationRaw`)
 
 ## Erreurs de récupération
 
@@ -211,7 +215,7 @@ Les contrôles structurels sont réussis. Toute intégration dans l’applicatio
 
 ## Promotion
 
-- Date et heure de promotion : 2026-12-17T10:55:27.726Z
-- Snapshot candidat validé : 2026-12-17
-- Empreinte SHA-256 : `2c9f788acc4c0731d90d0b26f71e0d70ad0e40a5bc5f2fed4df25654d3aed6a0`
+- Date et heure de promotion : 2026-12-19T09:59:52.741Z
+- Snapshot candidat validé : 2026-12-19
+- Empreinte SHA-256 : `3d4c431e3eb5a63c351ec5d17af32916f038c4c1491f583131f84a51917a9a6f`
 - Promotion manuelle confirmée.
