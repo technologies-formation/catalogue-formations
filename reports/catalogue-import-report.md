@@ -1,19 +1,19 @@
 # Rapport d’import du catalogue officiel
 
-- Date du snapshot : 2026-12-21
+- Date du snapshot : 2026-12-22
 - URL source : https://outils.ge.ch/referentiel/formation/CatalogueDescription/
-- Durée totale de l’import : 139.4 secondes
-- Taille du JSON final : 2.12 Mio (2221170 octets)
-- Empreinte SHA-256 du snapshot : `56ecc785d269cf2e65cd9164c76ede19232e4a53e8dfd7963771226993b78573`
+- Durée totale de l’import : 112.4 secondes
+- Taille du JSON final : 2.10 Mio (2199820 octets)
+- Empreinte SHA-256 du snapshot : `66b86c0791fb96a00cce9aebba7986f3433688907b2d9c4643b39187ee244d3b`
 
 ## Synthèse
 
-- Occurrences détectées dans l’index : 1635
-- Codes uniques : 1080
+- Occurrences détectées dans l’index : 1622
+- Codes uniques : 1067
 - Occurrences éliminées par déduplication : 555
 - Formations présentes dans plusieurs offres : 285
 - Nombre maximal d’offres pour une formation : 5
-- Fiches récupérées avec succès : 1080
+- Fiches récupérées avec succès : 1067
 - Fiches indisponibles : 0
 
 ## Comparaison avec le snapshot officiel
@@ -23,34 +23,50 @@ Les ajouts, suppressions et modifications sont des évolutions métier à examin
 | Indicateur | Valeur |
 | --- | ---: |
 | Cours dans le snapshot officiel | 1080 |
-| Cours dans le candidat | 1080 |
-| Cours ajoutés | 0 |
-| Cours supprimés | 0 |
-| Cours modifiés | 5 |
+| Cours dans le candidat | 1067 |
+| Cours ajoutés | 1 |
+| Cours supprimés | 14 |
+| Cours modifiés | 3 |
 | Cours dont les offres ont changé | 0 |
 | Anomalies techniques | 0 |
 
 ### Cours ajoutés
 
-Aucun cours ajouté.
+| Code | Intitulé | Offres | Entité | Domaine |
+| --- | --- | --- | --- | --- |
+| SEM000 | (intitulé \| POS1) Améliorer l'expérience utilisateur dans l'Espace de formation (Intitulé : Zéphir) | DF-OPE - L'offre de formation de l'OPE | Service du développement professionnel OPE | LOGICIELS BUREAUTIQUES |
 
 ### Cours supprimés
 
-Aucun cours supprimé.
+| Code | Intitulé | Offres | Entité | Domaine |
+| --- | --- | --- | --- | --- |
+| FSM012 | Moniteurs sanitaires - refresh BLS-AED (Generic provider) | Détention - Offre de formation de l'OCD | Centre de formation de l'OCD | Formateurs |
+| OCD001 | Accompagnement des stagiaires (ADS) - base | Détention - Offre de formation de l'OCD | Centre de formation de l'OCD | Formateurs |
+| OCD022 | Coach FOBA | Détention - Offre de formation de l'OCD | Centre de formation de l'OCD | Formateurs |
+| OCD170 | Formateurs TTI (technique) | Détention - Offre de formation de l'OCD | Centre de formation de l'OCD | Formateurs |
+| OCD171 | Formateurs Tir (technique) | Détention - Offre de formation de l'OCD | Centre de formation de l'OCD | Formateurs |
+| OCD177 | Cours cadre TTI | Détention - Offre de formation de l'OCD | Centre de formation de l'OCD | Formateurs |
+| OCD183 | Cours cadre Tir | Détention - Offre de formation de l'OCD | Centre de formation de l'OCD | Formateurs |
+| OCD207 | BFFA - M1 : Animer des sessions de formation pour des groupes d'adultes (FFA CF-AF). | Détention - Offre de formation de l'OCD | Centre de formation de l'OCD | Formateurs |
+| OCD240 | Coach FOI | Détention - Offre de formation de l'OCD | Centre de formation de l'OCD | Formateurs |
+| OCD373 | Accompagnement des stagiaires - Refresh | Détention - Offre de formation de l'OCD | Centre de formation de l'OCD | Formateurs |
+| OCD418 | Formation continue pour les coaches de la pratique - module 1: Rôle et tâches de la/du coach et formulation des objectifs. | Détention - Offre de formation de l'OCD | Centre de formation de l'OCD | Formateurs |
+| OCD419 | Formation continue pour les coaches de la pratique - module 2: planifier, organiser et suivre les objectifs. | Détention - Offre de formation de l'OCD | Centre de formation de l'OCD | Formateurs |
+| OCD422 | Formation continue pour les coaches de la pratique - module 3: Evaluation de l'apprentissage et du transfert | Détention - Offre de formation de l'OCD | Centre de formation de l'OCD | Formateurs |
+| OCD457 | Formation continue pour les coaches de la pratique - module 4: Entretiens de coaching difficiles | Détention - Offre de formation de l'OCD | Centre de formation de l'OCD | Formateurs |
 
 ### Cours modifiés — champs visibles ou utilisés
 
 | Code | Intitulé candidat | Changements |
 | --- | --- | --- |
-| DIP-008 | MiDip' - Lunchs thématiques pour les cadres du DIP | `hasOpenSession` : « true » → « false » |
-| EP-732 | Les inégalités scolaires de genre : de la théorie à la pratique, de la classe au préau | `hasOpenSession` : « false » → « true » |
-| FP007 | CCI - Cours tactique | `hasOpenSession` : « false » → « true » |
-| OMP-084 | Le théâtre d'improvisation: un outil pédagogique ludique pour la cohésion de groupe et l'amélioration du climat scolaire. | `hasOpenSession` : « true » → « false » |
-| SEM1085 | Finances et comptabilité | `hasOpenSession` : « true » → « false » |
+| OMP-103 | Atelier IMC© - Mouvement et Théâtre | `hasOpenSession` : « true » → « false » |
+| SEM0737 | Les bases de la gestion de projet | `hasOpenSession` : « false » → « true » |
 
 ### Cours modifiés — champs descriptifs longs
 
-Aucun champ descriptif long n’a changé.
+| Code | Intitulé candidat | Champs modifiés |
+| --- | --- | --- |
+| EP-027MA | Atelier de pratique professionnelle MA : dynamique d'équipe | `objectivesRaw` |
 
 ### Changements d’offres
 
@@ -67,9 +83,9 @@ Ces signaux sont informatifs et non bloquants. Ils ne modifient ni le ciblage ni
 | Indicateur | Références |
 | --- | ---: |
 | Références contrôlées | 24 |
-| Références présentes | 21 |
-| Références absentes | 3 |
-| Références identiques | 18 |
+| Références présentes | 20 |
+| Références absentes | 4 |
+| Références identiques | 17 |
 | Revues métier prioritaires | 0 |
 | Revues métier | 0 |
 | Références nécessitant une revue métier | 0 |
@@ -87,13 +103,14 @@ Ces signaux sont informatifs et non bloquants. Ils ne modifient ni le ciblage ni
 | CO-01660 | RÉFÉRENCE ABSENTE | `présence` | `présente` | `absente` |
 | EP-520 | RÉFÉRENCE ABSENTE | `présence` | `présente` | `absente` |
 | CO-01686 | INFORMATION À EXAMINER | `targetAudienceRaw` | `Enseignantes et enseignants de l'EP, de l'ESI, de l'ESII et de l'OMP<br>Les participants identifient quelques-unes des préoccupations majeures des élèves, de leurs familles et des enseignants qui les côtoient à travers une expérience rapportée du terrain ;<br>A la fin de la séance, les participants sont capables d'identifier les défis pour ces familles et, en collaboration avec les personnes ressources de leur établissement (conseillères et conseillers sociaux, éducatrices et éducateurs), de mieux les orienter.` | `Enseignantes et enseignants de l'EP, de l'ESI, de l'ESII et de l'OMP` |
+| OCD207 | RÉFÉRENCE ABSENTE | `présence` | `présente` | `absente` |
 
 ## Offres détectées
 
 | Offre | Occurrences | Formations uniques |
 | --- | ---: | ---: |
-| Détention - Offre de formation de l'OCD | 71 | 71 |
-| DF-OPE - L'offre de formation de l'OPE | 168 | 168 |
+| Détention - Offre de formation de l'OCD | 57 | 57 |
+| DF-OPE - L'offre de formation de l'OPE | 169 | 169 |
 | DIP - Service de la formation DRH-DIP | 6 | 6 |
 | DIP-CO - Offre de formation du Cycle d'orientation | 216 | 216 |
 | DIP-EP - Offre de formation de l'enseignement primaire | 321 | 321 |
@@ -107,17 +124,17 @@ Ces signaux sont informatifs et non bloquants. Ils ne modifient ni le ciblage ni
 
 | Champ | Présent | Pourcentage |
 | --- | ---: | ---: |
-| `organizingEntityRaw` | 1080/1080 | 100.0 % |
-| `domainRaw` | 1080/1080 | 100.0 % |
-| `themeRaw` | 999/1080 | 92.5 % |
-| `publicRaw` | 962/1080 | 89.1 % |
-| `durationRaw` | 1060/1080 | 98.1 % |
-| `targetAudienceRaw` | 964/1080 | 89.3 % |
-| `generalInformationRaw` | 532/1080 | 49.3 % |
-| `objectivesRaw` | 1025/1080 | 94.9 % |
-| `contentRaw` | 938/1080 | 86.9 % |
-| `prerequisitesRaw` | 374/1080 | 34.6 % |
-| `additionalInformationRaw` | 325/1080 | 30.1 % |
+| `organizingEntityRaw` | 1067/1067 | 100.0 % |
+| `domainRaw` | 1067/1067 | 100.0 % |
+| `themeRaw` | 1000/1067 | 93.7 % |
+| `publicRaw` | 949/1067 | 88.9 % |
+| `durationRaw` | 1047/1067 | 98.1 % |
+| `targetAudienceRaw` | 951/1067 | 89.1 % |
+| `generalInformationRaw` | 519/1067 | 48.6 % |
+| `objectivesRaw` | 1013/1067 | 94.9 % |
+| `contentRaw` | 925/1067 | 86.7 % |
+| `prerequisitesRaw` | 374/1067 | 35.1 % |
+| `additionalInformationRaw` | 322/1067 | 30.2 % |
 
 ### Correspondance des libellés officiels
 
@@ -163,11 +180,11 @@ Ces sections n’ont pas été copiées car elles contenaient une adresse élect
 - TRT703 — Informations complémentaires (`additionalInformationRaw`)
 - SFIN-001 — Généralités (`generalInformationRaw`)
 - SFIN-002 — Généralités (`generalInformationRaw`)
-- TRT011 — Informations complémentaires (`additionalInformationRaw`)
 - SFIN-003 — Généralités (`generalInformationRaw`)
+- TRT011 — Informations complémentaires (`additionalInformationRaw`)
 - TRT012 — Informations complémentaires (`additionalInformationRaw`)
-- TRT024 — Informations complémentaires (`additionalInformationRaw`)
 - TRT023 — Informations complémentaires (`additionalInformationRaw`)
+- TRT024 — Informations complémentaires (`additionalInformationRaw`)
 - EP-372FEX — Généralités (`generalInformationRaw`)
 - EP-373FEX — Généralités (`generalInformationRaw`)
 - CO-1172HES — Contenu (`contentRaw`)
@@ -202,7 +219,7 @@ Les contrôles structurels sont réussis. Toute intégration dans l’applicatio
 
 ## Promotion
 
-- Date et heure de promotion : 2026-12-21T11:43:31.622Z
-- Snapshot candidat validé : 2026-12-21
-- Empreinte SHA-256 : `56ecc785d269cf2e65cd9164c76ede19232e4a53e8dfd7963771226993b78573`
+- Date et heure de promotion : 2026-12-22T11:21:17.505Z
+- Snapshot candidat validé : 2026-12-22
+- Empreinte SHA-256 : `66b86c0791fb96a00cce9aebba7986f3433688907b2d9c4643b39187ee244d3b`
 - Promotion manuelle confirmée.
