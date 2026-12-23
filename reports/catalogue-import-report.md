@@ -1,19 +1,19 @@
 # Rapport d’import du catalogue officiel
 
-- Date du snapshot : 2026-12-22
+- Date du snapshot : 2026-12-23
 - URL source : https://outils.ge.ch/referentiel/formation/CatalogueDescription/
-- Durée totale de l’import : 112.4 secondes
-- Taille du JSON final : 2.10 Mio (2199820 octets)
-- Empreinte SHA-256 du snapshot : `66b86c0791fb96a00cce9aebba7986f3433688907b2d9c4643b39187ee244d3b`
+- Durée totale de l’import : 136.3 secondes
+- Taille du JSON final : 2.12 Mio (2221170 octets)
+- Empreinte SHA-256 du snapshot : `b615039caacac7c2947613fd553ef14a31ecf3feeffb21c914916d608caaf075`
 
 ## Synthèse
 
-- Occurrences détectées dans l’index : 1622
-- Codes uniques : 1067
+- Occurrences détectées dans l’index : 1635
+- Codes uniques : 1080
 - Occurrences éliminées par déduplication : 555
 - Formations présentes dans plusieurs offres : 285
 - Nombre maximal d’offres pour une formation : 5
-- Fiches récupérées avec succès : 1067
+- Fiches récupérées avec succès : 1080
 - Fiches indisponibles : 0
 
 ## Comparaison avec le snapshot officiel
@@ -22,21 +22,15 @@ Les ajouts, suppressions et modifications sont des évolutions métier à examin
 
 | Indicateur | Valeur |
 | --- | ---: |
-| Cours dans le snapshot officiel | 1080 |
-| Cours dans le candidat | 1067 |
-| Cours ajoutés | 1 |
-| Cours supprimés | 14 |
-| Cours modifiés | 3 |
+| Cours dans le snapshot officiel | 1067 |
+| Cours dans le candidat | 1080 |
+| Cours ajoutés | 14 |
+| Cours supprimés | 1 |
+| Cours modifiés | 4 |
 | Cours dont les offres ont changé | 0 |
 | Anomalies techniques | 0 |
 
 ### Cours ajoutés
-
-| Code | Intitulé | Offres | Entité | Domaine |
-| --- | --- | --- | --- | --- |
-| SEM000 | (intitulé \| POS1) Améliorer l'expérience utilisateur dans l'Espace de formation (Intitulé : Zéphir) | DF-OPE - L'offre de formation de l'OPE | Service du développement professionnel OPE | LOGICIELS BUREAUTIQUES |
-
-### Cours supprimés
 
 | Code | Intitulé | Offres | Entité | Domaine |
 | --- | --- | --- | --- | --- |
@@ -55,18 +49,24 @@ Les ajouts, suppressions et modifications sont des évolutions métier à examin
 | OCD422 | Formation continue pour les coaches de la pratique - module 3: Evaluation de l'apprentissage et du transfert | Détention - Offre de formation de l'OCD | Centre de formation de l'OCD | Formateurs |
 | OCD457 | Formation continue pour les coaches de la pratique - module 4: Entretiens de coaching difficiles | Détention - Offre de formation de l'OCD | Centre de formation de l'OCD | Formateurs |
 
+### Cours supprimés
+
+| Code | Intitulé | Offres | Entité | Domaine |
+| --- | --- | --- | --- | --- |
+| SEM000 | (intitulé \| POS1) Améliorer l'expérience utilisateur dans l'Espace de formation (Intitulé : Zéphir) | DF-OPE - L'offre de formation de l'OPE | Service du développement professionnel OPE | LOGICIELS BUREAUTIQUES |
+
 ### Cours modifiés — champs visibles ou utilisés
 
 | Code | Intitulé candidat | Changements |
 | --- | --- | --- |
-| OMP-103 | Atelier IMC© - Mouvement et Théâtre | `hasOpenSession` : « true » → « false » |
-| SEM0737 | Les bases de la gestion de projet | `hasOpenSession` : « false » → « true » |
+| EO-017 | Instituer une relation d'autorité pédagogique | `hasOpenSession` : « false » → « true » |
+| EP-088EVEN | Prévention numérique 7P-8P : atelier Action Innocence | `hasOpenSession` : « true » → « false » |
+| SEM0518 | Développer ses qualités relationnelles pour prévenir les tensions | `targetAudienceRaw` : « Le cours s'adresse à toute personne souhaitant développer ses qualités relationnelles et prévenir les tensions dans son cadre professionnel. Il a une visée préventive et n'est pas un lieu de résolution de conflits avérés : en cas de diff… » → « Le cours s'adresse à toute personne souhaitant développer ses qualités relationnelles et prévenir les tensions dans son cadre professionnel. Il a une visée préventive et n'est pas un lieu de résolution de conflits avérés : en cas de diff… » |
+| SEM1217 | Manager une équipe de projet | `hasOpenSession` : « true » → « false » |
 
 ### Cours modifiés — champs descriptifs longs
 
-| Code | Intitulé candidat | Champs modifiés |
-| --- | --- | --- |
-| EP-027MA | Atelier de pratique professionnelle MA : dynamique d'équipe | `objectivesRaw` |
+Aucun champ descriptif long n’a changé.
 
 ### Changements d’offres
 
@@ -83,9 +83,9 @@ Ces signaux sont informatifs et non bloquants. Ils ne modifient ni le ciblage ni
 | Indicateur | Références |
 | --- | ---: |
 | Références contrôlées | 24 |
-| Références présentes | 20 |
-| Références absentes | 4 |
-| Références identiques | 17 |
+| Références présentes | 21 |
+| Références absentes | 3 |
+| Références identiques | 18 |
 | Revues métier prioritaires | 0 |
 | Revues métier | 0 |
 | Références nécessitant une revue métier | 0 |
@@ -99,18 +99,17 @@ Ces signaux sont informatifs et non bloquants. Ils ne modifient ni le ciblage ni
 | DIP-002 | INFORMATION À EXAMINER | `targetAudienceRaw` | `Cette séance d'accueil s'adresse aux personnes nouvellement engagées au sein du DIP, répondant aux critères suivants :<br><br>- le personnel administratif et technique<br>- les apprenties et apprentis<br>- le personnel enseignant engagé en cours d'année scolaire, n'ayant pas bénéficié d'une séance d'accueil organisée par sa direction générale<br><br>Dans certains cas, des auxiliaires peuvent également être invitées et invités à y prendre part.` | `Cette séance d'accueil s'adresse aux personnes nouvellement engagées au sein du DIP, répondant aux critères suivants :<br>- le personnel administratif et technique<br>- le personnel enseignant engagé en cours d'année scolaire, n'ayant pas bénéficié d'une séance d'accueil organisée par sa direction générale<br>Dans certains cas, des auxiliaires peuvent également être invitées et invités à y prendre part.` |
 | CO-01683 | RÉFÉRENCE ABSENTE | `présence` | `présente` | `absente` |
 | SEM0518 | ÉVOLUTION CONTEXTUELLE | `titleRaw` | `Prévenir les tensions dans ses relations par une bonne communication` | `Développer ses qualités relationnelles pour prévenir les tensions` |
-| SEM0518 | INFORMATION À EXAMINER | `targetAudienceRaw` | `Collaboratices et collaborateurs désireux d'agir pour améliorer sa communication et éviter les conflits.<br>Ce cours n'est pas un lieu de résolution pour des conflits avérés. Si vous avez des difficultés, nous vous invitons à solliciter votre hiérarchie ou votre RH départemental, voire le Groupe de confiance - qui peuvent vous accompagner dans une démarche et/ou vous orienter.<br>Les responsables d'équipe amenés à gérer des conflits dans lesquels elles et ils ne sont pas impliqués, mais dans lesquels elles et ils jouent un rôle de tiers, ou souhaitant développer leur compétence à gérer les tensions au quotidien dans leur équipe, choisiront la formation "Manager : Gérer les tensions au sein de son équipe".` | `Le cours s'adresse à toute personne souhaitant développer ses qualités relationnelles et prévenir les tensions dans son cadre professionnel. Il a une visée préventive et n'est pas un lieu de résolution de conflits avérés : en cas de difficulté installée, la hiérarchie, le RH départemental ou le Groupe de confiance peuvent accompagner et orienter. Les responsables d'équipe appelés à intervenir comme tiers s'orienteront vers le cours « Tensions et conflits au sein de vos équipes : anticiper, désamorcer et réguler» (SEM00052).` |
+| SEM0518 | INFORMATION À EXAMINER | `targetAudienceRaw` | `Collaboratices et collaborateurs désireux d'agir pour améliorer sa communication et éviter les conflits.<br>Ce cours n'est pas un lieu de résolution pour des conflits avérés. Si vous avez des difficultés, nous vous invitons à solliciter votre hiérarchie ou votre RH départemental, voire le Groupe de confiance - qui peuvent vous accompagner dans une démarche et/ou vous orienter.<br>Les responsables d'équipe amenés à gérer des conflits dans lesquels elles et ils ne sont pas impliqués, mais dans lesquels elles et ils jouent un rôle de tiers, ou souhaitant développer leur compétence à gérer les tensions au quotidien dans leur équipe, choisiront la formation "Manager : Gérer les tensions au sein de son équipe".` | `Le cours s'adresse à toute personne souhaitant développer ses qualités relationnelles et prévenir les tensions dans son cadre professionnel. Il a une visée préventive et n'est pas un lieu de résolution de conflits avérés : en cas de difficulté installée, la hiérarchie, le RH départemental ou le Groupe de confiance peuvent accompagner et orienter. Les responsables d'équipe appelés à intervenir comme tiers s'orienteront vers le cours « Tensions et conflits au sein de vos équipes : anticiper, désamorcer et réguler» (SEM0052).` |
 | CO-01660 | RÉFÉRENCE ABSENTE | `présence` | `présente` | `absente` |
 | EP-520 | RÉFÉRENCE ABSENTE | `présence` | `présente` | `absente` |
 | CO-01686 | INFORMATION À EXAMINER | `targetAudienceRaw` | `Enseignantes et enseignants de l'EP, de l'ESI, de l'ESII et de l'OMP<br>Les participants identifient quelques-unes des préoccupations majeures des élèves, de leurs familles et des enseignants qui les côtoient à travers une expérience rapportée du terrain ;<br>A la fin de la séance, les participants sont capables d'identifier les défis pour ces familles et, en collaboration avec les personnes ressources de leur établissement (conseillères et conseillers sociaux, éducatrices et éducateurs), de mieux les orienter.` | `Enseignantes et enseignants de l'EP, de l'ESI, de l'ESII et de l'OMP` |
-| OCD207 | RÉFÉRENCE ABSENTE | `présence` | `présente` | `absente` |
 
 ## Offres détectées
 
 | Offre | Occurrences | Formations uniques |
 | --- | ---: | ---: |
-| Détention - Offre de formation de l'OCD | 57 | 57 |
-| DF-OPE - L'offre de formation de l'OPE | 169 | 169 |
+| Détention - Offre de formation de l'OCD | 71 | 71 |
+| DF-OPE - L'offre de formation de l'OPE | 168 | 168 |
 | DIP - Service de la formation DRH-DIP | 6 | 6 |
 | DIP-CO - Offre de formation du Cycle d'orientation | 216 | 216 |
 | DIP-EP - Offre de formation de l'enseignement primaire | 321 | 321 |
@@ -124,17 +123,17 @@ Ces signaux sont informatifs et non bloquants. Ils ne modifient ni le ciblage ni
 
 | Champ | Présent | Pourcentage |
 | --- | ---: | ---: |
-| `organizingEntityRaw` | 1067/1067 | 100.0 % |
-| `domainRaw` | 1067/1067 | 100.0 % |
-| `themeRaw` | 1000/1067 | 93.7 % |
-| `publicRaw` | 949/1067 | 88.9 % |
-| `durationRaw` | 1047/1067 | 98.1 % |
-| `targetAudienceRaw` | 951/1067 | 89.1 % |
-| `generalInformationRaw` | 519/1067 | 48.6 % |
-| `objectivesRaw` | 1013/1067 | 94.9 % |
-| `contentRaw` | 925/1067 | 86.7 % |
-| `prerequisitesRaw` | 374/1067 | 35.1 % |
-| `additionalInformationRaw` | 322/1067 | 30.2 % |
+| `organizingEntityRaw` | 1080/1080 | 100.0 % |
+| `domainRaw` | 1080/1080 | 100.0 % |
+| `themeRaw` | 999/1080 | 92.5 % |
+| `publicRaw` | 962/1080 | 89.1 % |
+| `durationRaw` | 1060/1080 | 98.1 % |
+| `targetAudienceRaw` | 964/1080 | 89.3 % |
+| `generalInformationRaw` | 532/1080 | 49.3 % |
+| `objectivesRaw` | 1025/1080 | 94.9 % |
+| `contentRaw` | 938/1080 | 86.9 % |
+| `prerequisitesRaw` | 374/1080 | 34.6 % |
+| `additionalInformationRaw` | 325/1080 | 30.1 % |
 
 ### Correspondance des libellés officiels
 
@@ -219,7 +218,7 @@ Les contrôles structurels sont réussis. Toute intégration dans l’applicatio
 
 ## Promotion
 
-- Date et heure de promotion : 2026-12-22T11:21:17.505Z
-- Snapshot candidat validé : 2026-12-22
-- Empreinte SHA-256 : `66b86c0791fb96a00cce9aebba7986f3433688907b2d9c4643b39187ee244d3b`
+- Date et heure de promotion : 2026-12-23T11:23:59.787Z
+- Snapshot candidat validé : 2026-12-23
+- Empreinte SHA-256 : `b615039caacac7c2947613fd553ef14a31ecf3feeffb21c914916d608caaf075`
 - Promotion manuelle confirmée.
