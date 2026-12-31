@@ -78,6 +78,7 @@ test('compare catalogueOffers comme un ensemble sans tenir compte de l’ordre',
 
   assert.deepEqual(result.modified, [])
   assert.deepEqual(result.offerChanges, [])
+  assert.deepEqual(result.removedOffers, [])
 })
 
 test('détaille les offres ajoutées et retirées', () => {
@@ -95,6 +96,8 @@ test('détaille les offres ajoutées et retirées', () => {
     },
   ])
   assert.equal(result.modified[0].offersChanged, true)
+  assert.deepEqual(result.removedOffers, ['Offre A'])
+  assert.equal(result.summary.removedCourses, 0)
 })
 
 test('signale un catalogueOffers absent ou invalide', () => {

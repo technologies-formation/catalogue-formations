@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { randomUUID } from 'node:crypto'
 import test from 'node:test'
 import { mkdtemp, rm, writeFile } from 'node:fs/promises'
 import os from 'node:os'
@@ -34,7 +35,7 @@ const smtpEnv = {
   SMTP_HOST: 'smtp.example.test',
   SMTP_PORT: '587',
   SMTP_USER: 'mailer',
-  SMTP_PASSWORD: 'super-secret-password',
+  SMTP_PASSWORD: randomUUID(),
   MAIL_FROM: 'catalogue@example.test',
   MAIL_TO: 'recipient@example.test',
   CATALOGUE_STATUS: 'SUCCESS',
@@ -49,6 +50,7 @@ test('lit correctement les indicateurs du rapport', () => {
     removed: 3,
     modified: 4,
     offerChanges: 5,
+    removedOffers: [],
     technicalAnomalies: 0,
     businessReviewReferences: 2,
   })
@@ -85,6 +87,7 @@ test('un e-mail NO_CHANGE sans revue métier conserve son comportement actuel', 
 
   assert.match(email.subject, /AUCUN CHANGEMENT/)
   assert.doesNotMatch(email.text, /référence.*validée.*revue métier/)
+  assert.doesNotMatch(email.text, /Offres disparues/)
 })
 
 test('une information à examiner seule ne produit pas de résumé de revue métier', () => {
@@ -113,6 +116,7 @@ test('reste préparable sans rapport ni pièce jointe', async () => {
   })
   assert.deepEqual(email.attachments, [])
   assert.match(email.text, /Nombre de formations : indisponible/)
+  assert.doesNotMatch(email.text, /Offres disparues/)
 })
 
 test('joint le rapport uniquement lorsqu’il existe', async () => {

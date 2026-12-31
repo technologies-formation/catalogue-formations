@@ -3,6 +3,7 @@ import test from 'node:test'
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
+import { compareCatalogueSnapshots } from './catalogueDiff.mjs'
 import {
   MAX_AUTOMATIC_CATALOGUE_DROP_RATIO,
   allowedCommitFiles,
@@ -12,7 +13,9 @@ import {
   determineNotificationStatus,
   validateWorkflowCandidate,
 } from './catalogueWorkflow.mjs'
+import { buildCatalogueDiffLines } from './importOfficialCatalogue.mjs'
 import { sha256 } from './promoteOfficialCatalogue.mjs'
+import { prepareCatalogueEmail } from './sendCatalogueUpdateEmail.mjs'
 
 const unchangedMetrics = { added: 0, removed: 0, modified: 0, offerChanges: 0, technicalAnomalies: 0 }
 
@@ -132,6 +135,54 @@ test('un blocage de volume laisse le snapshot officiel inchangé', async (t) => 
   assert.equal(await readFile(paths.officialSnapshotPath, 'utf8'), officialSnapshotText)
   assert.equal(await readFile(paths.snapshotPath, 'utf8'), snapshotText)
   assert.equal(await readFile(paths.reportPath, 'utf8'), candidateReport(snapshotText, candidate.length))
+})
+
+test('signale les offres entièrement disparues et autorise la publication avec une baisse de 4 %', async (t) => {
+  const directory = await mkdtemp(path.join(os.tmpdir(), 'catalogue-removed-offers-'))
+  t.after(() => rm(directory, { recursive: true, force: true }))
+  const paths = {
+    snapshotPath: path.join(directory, 'candidate.json'),
+    reportPath: path.join(directory, 'candidate.md'),
+    officialSnapshotPath: path.join(directory, 'official.json'),
+  }
+  const official = Array.from({ length: 25 }, (_, index) => ({
+    ...candidateCourse(index),
+    hasOpenSession: false,
+    hasScheduledSession: false,
+  }))
+  official[0].catalogueOffers.push('Offre encore présente', 'Offre Écoles | Médias')
+  official[1].catalogueOffers.push('Offre encore présente')
+  official[24].catalogueOffers = ['Offre retirée avec son cours']
+  const candidate = official.slice(0, -1)
+  candidate[0] = { ...candidate[0], catalogueOffers: ['Offre A'] }
+
+  const diff = compareCatalogueSnapshots(official, candidate)
+  const snapshotText = `${JSON.stringify(candidate, null, 2)}\n`
+  const report = [
+    '- Date du snapshot : 2026-08-21',
+    `- Empreinte SHA-256 du snapshot : \`${sha256(snapshotText)}\``,
+    '',
+    ...buildCatalogueDiffLines(diff, diff.technicalAnomalies),
+  ].join('\n')
+  await Promise.all([
+    writeFile(paths.snapshotPath, snapshotText),
+    writeFile(paths.reportPath, report),
+    writeFile(paths.officialSnapshotPath, JSON.stringify(official)),
+  ])
+
+  const result = await validateWorkflowCandidate({ dryRun: false, allowLargeCatalogueDrop: false, ...paths })
+  assert.equal(result.dropRatio, 0.04)
+  assert.equal(result.shouldPublish, true)
+  assert.deepEqual(result.metrics.removedOffers, ['Offre Écoles | Médias', 'Offre retirée avec son cours'])
+  assert.ok(report.includes('### Offres disparues\n\n- Offre Écoles | Médias\n- Offre retirée avec son cours\n'))
+
+  const email = await prepareCatalogueEmail({
+    env: { CATALOGUE_STATUS: result.successfulStatus },
+    reportPath: paths.reportPath,
+  })
+  assert.match(email.subject, /SUCCÈS/)
+  assert.ok(email.text.includes('Offres disparues :\n- Offre Écoles | Médias\n- Offre retirée avec son cours\n'))
+  assert.doesNotMatch(email.text, /Offre encore présente/)
 })
 
 test('un échec du job de publication produit une alerte', () => {

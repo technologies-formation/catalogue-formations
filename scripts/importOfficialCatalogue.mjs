@@ -462,7 +462,7 @@ function courseSummaryRow(course) {
   return `| ${course.code} | ${markdown(course.titleRaw ?? '')} | ${(course.catalogueOffers ?? []).map(markdown).join('<br>')} | ${markdown(course.organizingEntityRaw ?? '')} | ${markdown(course.domainRaw ?? '')} |`
 }
 
-function buildCatalogueDiffLines(catalogueDiff, technicalAnomalies) {
+export function buildCatalogueDiffLines(catalogueDiff, technicalAnomalies) {
   const visibleModified = catalogueDiff.modified.filter(({ visibleChanges }) => visibleChanges.length > 0)
   const longModified = catalogueDiff.modified.filter(({ longFields }) => longFields.length > 0)
   const lines = []
@@ -549,6 +549,15 @@ function buildCatalogueDiffLines(catalogueDiff, technicalAnomalies) {
       ...longModified.map(
         (course) => `| ${course.code} | ${markdown(course.titleRaw ?? '')} | ${course.longFields.map((field) => `\`${field}\``).join(', ')} |`,
       ),
+      '',
+    )
+  }
+
+  if (catalogueDiff.removedOffers.length > 0) {
+    lines.push(
+      '### Offres disparues',
+      '',
+      ...catalogueDiff.removedOffers.map((offer) => `- ${offer.replace(/\s+/g, ' ').trim()}`),
       '',
     )
   }

@@ -20,6 +20,7 @@ function reportNumber(report, label) {
 
 export function parseCatalogueReport(report) {
   const date = report.match(/^- Date du snapshot : (\d{4}-\d{2}-\d{2})$/m)?.[1] ?? null
+  const removedOffers = report.match(/^### Offres disparues\r?\n\r?\n((?:- [^\r\n]+(?:\r?\n|$))+)/m)?.[1]
   return {
     date,
     courseCount: reportNumber(report, 'Cours dans le candidat'),
@@ -27,6 +28,7 @@ export function parseCatalogueReport(report) {
     removed: reportNumber(report, 'Cours supprimés'),
     modified: reportNumber(report, 'Cours modifiés'),
     offerChanges: reportNumber(report, 'Cours dont les offres ont changé'),
+    removedOffers: removedOffers?.trimEnd().split(/\r?\n/).map((line) => line.slice(2)) ?? [],
     technicalAnomalies: reportNumber(report, 'Anomalies techniques'),
     businessReviewReferences: reportNumber(
       report,
@@ -96,6 +98,9 @@ export function buildCatalogueEmail({ status, metrics, runUrl, now = new Date(),
     `Suppressions : ${displayMetric(metrics.removed)}`,
     `Modifications : ${displayMetric(metrics.modified)}`,
     `Changements d’offres : ${displayMetric(metrics.offerChanges)}`,
+    ...(metrics.removedOffers?.length
+      ? ['Offres disparues :', ...metrics.removedOffers.map((offer) => `- ${offer}`)]
+      : []),
     `Anomalies techniques : ${displayMetric(metrics.technicalAnomalies)}`,
     ...(['SUCCESS', 'NO_CHANGE'].includes(status) && metrics.businessReviewReferences > 0
       ? [
@@ -135,6 +140,7 @@ export async function prepareCatalogueEmail({ env = process.env, reportPath = de
         removed: null,
         modified: null,
         offerChanges: null,
+        removedOffers: [],
         technicalAnomalies: null,
         businessReviewReferences: null,
       }

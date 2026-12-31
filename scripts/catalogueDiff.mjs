@@ -112,10 +112,20 @@ function compareOffers(officialCourse, candidateCourse) {
   return { added, removed }
 }
 
+function catalogueOfferNames(coursesByCode) {
+  return new Set([...coursesByCode.values()]
+    .flatMap(({ catalogueOffers }) => Array.isArray(catalogueOffers) ? catalogueOffers : [])
+    .filter((offer) => typeof offer === 'string' && offer.trim() !== ''))
+}
+
 export function compareCatalogueSnapshots(officialCourses, candidateCourses) {
   const technicalAnomalies = []
   const officialByCode = indexCourses(officialCourses, 'officiel', technicalAnomalies)
   const candidateByCode = indexCourses(candidateCourses, 'candidat', technicalAnomalies)
+  const candidateOffers = catalogueOfferNames(candidateByCode)
+  const removedOffers = [...catalogueOfferNames(officialByCode)]
+    .filter((offer) => !candidateOffers.has(offer))
+    .sort((left, right) => left.localeCompare(right, 'fr-CH'))
   const officialSessionFlags = sessionFlagsState(officialCourses)
   const candidateSessionFlags = sessionFlagsState(candidateCourses)
   const initializesSessionFlags = officialSessionFlags.isLegacy
@@ -192,6 +202,7 @@ export function compareCatalogueSnapshots(officialCourses, candidateCourses) {
     removed,
     modified,
     offerChanges,
+    removedOffers,
     technicalAnomalies,
     sessionFlagsInitialization: initializesSessionFlags
       ? sessionInitializationStatistics(candidateCourses)
