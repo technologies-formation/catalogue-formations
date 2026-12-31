@@ -1,10 +1,10 @@
 # Rapport d’import du catalogue officiel
 
-- Date du snapshot : 2026-12-23
+- Date du snapshot : 2026-12-31
 - URL source : https://outils.ge.ch/referentiel/formation/CatalogueDescription/
-- Durée totale de l’import : 136.3 secondes
-- Taille du JSON final : 2.12 Mio (2221170 octets)
-- Empreinte SHA-256 du snapshot : `b615039caacac7c2947613fd553ef14a31ecf3feeffb21c914916d608caaf075`
+- Durée totale de l’import : 145.8 secondes
+- Taille du JSON final : 2.12 Mio (2222070 octets)
+- Empreinte SHA-256 du snapshot : `f25ba7645da246d38072fd40af18f7ef572b6d433eeb716a773a60dcebc01a19`
 
 ## Synthèse
 
@@ -22,51 +22,38 @@ Les ajouts, suppressions et modifications sont des évolutions métier à examin
 
 | Indicateur | Valeur |
 | --- | ---: |
-| Cours dans le snapshot officiel | 1067 |
+| Cours dans le snapshot officiel | 1080 |
 | Cours dans le candidat | 1080 |
-| Cours ajoutés | 14 |
-| Cours supprimés | 1 |
+| Cours ajoutés | 0 |
+| Cours supprimés | 0 |
 | Cours modifiés | 4 |
 | Cours dont les offres ont changé | 0 |
 | Anomalies techniques | 0 |
 
 ### Cours ajoutés
 
-| Code | Intitulé | Offres | Entité | Domaine |
-| --- | --- | --- | --- | --- |
-| FSM012 | Moniteurs sanitaires - refresh BLS-AED (Generic provider) | Détention - Offre de formation de l'OCD | Centre de formation de l'OCD | Formateurs |
-| OCD001 | Accompagnement des stagiaires (ADS) - base | Détention - Offre de formation de l'OCD | Centre de formation de l'OCD | Formateurs |
-| OCD022 | Coach FOBA | Détention - Offre de formation de l'OCD | Centre de formation de l'OCD | Formateurs |
-| OCD170 | Formateurs TTI (technique) | Détention - Offre de formation de l'OCD | Centre de formation de l'OCD | Formateurs |
-| OCD171 | Formateurs Tir (technique) | Détention - Offre de formation de l'OCD | Centre de formation de l'OCD | Formateurs |
-| OCD177 | Cours cadre TTI | Détention - Offre de formation de l'OCD | Centre de formation de l'OCD | Formateurs |
-| OCD183 | Cours cadre Tir | Détention - Offre de formation de l'OCD | Centre de formation de l'OCD | Formateurs |
-| OCD207 | BFFA - M1 : Animer des sessions de formation pour des groupes d'adultes (FFA CF-AF). | Détention - Offre de formation de l'OCD | Centre de formation de l'OCD | Formateurs |
-| OCD240 | Coach FOI | Détention - Offre de formation de l'OCD | Centre de formation de l'OCD | Formateurs |
-| OCD373 | Accompagnement des stagiaires - Refresh | Détention - Offre de formation de l'OCD | Centre de formation de l'OCD | Formateurs |
-| OCD418 | Formation continue pour les coaches de la pratique - module 1: Rôle et tâches de la/du coach et formulation des objectifs. | Détention - Offre de formation de l'OCD | Centre de formation de l'OCD | Formateurs |
-| OCD419 | Formation continue pour les coaches de la pratique - module 2: planifier, organiser et suivre les objectifs. | Détention - Offre de formation de l'OCD | Centre de formation de l'OCD | Formateurs |
-| OCD422 | Formation continue pour les coaches de la pratique - module 3: Evaluation de l'apprentissage et du transfert | Détention - Offre de formation de l'OCD | Centre de formation de l'OCD | Formateurs |
-| OCD457 | Formation continue pour les coaches de la pratique - module 4: Entretiens de coaching difficiles | Détention - Offre de formation de l'OCD | Centre de formation de l'OCD | Formateurs |
+Aucun cours ajouté.
 
 ### Cours supprimés
 
-| Code | Intitulé | Offres | Entité | Domaine |
-| --- | --- | --- | --- | --- |
-| SEM000 | (intitulé \| POS1) Améliorer l'expérience utilisateur dans l'Espace de formation (Intitulé : Zéphir) | DF-OPE - L'offre de formation de l'OPE | Service du développement professionnel OPE | LOGICIELS BUREAUTIQUES |
+Aucun cours supprimé.
 
 ### Cours modifiés — champs visibles ou utilisés
 
 | Code | Intitulé candidat | Changements |
 | --- | --- | --- |
-| EO-017 | Instituer une relation d'autorité pédagogique | `hasOpenSession` : « false » → « true » |
-| EP-088EVEN | Prévention numérique 7P-8P : atelier Action Innocence | `hasOpenSession` : « true » → « false » |
-| SEM0518 | Développer ses qualités relationnelles pour prévenir les tensions | `targetAudienceRaw` : « Le cours s'adresse à toute personne souhaitant développer ses qualités relationnelles et prévenir les tensions dans son cadre professionnel. Il a une visée préventive et n'est pas un lieu de résolution de conflits avérés : en cas de diff… » → « Le cours s'adresse à toute personne souhaitant développer ses qualités relationnelles et prévenir les tensions dans son cadre professionnel. Il a une visée préventive et n'est pas un lieu de résolution de conflits avérés : en cas de diff… » |
-| SEM1217 | Manager une équipe de projet | `hasOpenSession` : « true » → « false » |
+| SEM1192 | Apprendre la conduite stratégique | `targetAudienceRaw` : « Formation réservée aux nouvelles et nouveaux managers » → « Toute personne nouvellement engagée ou promue à une fonction managériale impliquant une responsabilité d'encadrement au sein de l'État de Genève. » |
+| SEM1193 | Prendre et assumer son rôle | `targetAudienceRaw` : « Formation réservée aux nouvelles et nouveaux managers » → « Toute personne nouvellement engagée ou promue à une fonction managériale impliquant une responsabilité d'encadrement au sein de l'État de Genève. » |
+| SEM1200 | Moi, Manager et négociateur | `titleRaw` : « Moi, manager et négociateur ! » → « Moi, Manager et négociateur »<br>`targetAudienceRaw` : « Formation réservée aux nouvelles et nouveaux managers » → « Toute personne nouvellement engagée ou promue à une fonction managériale impliquant une responsabilité d'encadrement au sein de l'État de Genève. » |
 
 ### Cours modifiés — champs descriptifs longs
 
-Aucun champ descriptif long n’a changé.
+| Code | Intitulé candidat | Champs modifiés |
+| --- | --- | --- |
+| S2-552 | W2 : Composer son portefeuille d'IA : choisir le bon outil pour le bon usage | `objectivesRaw` |
+| SEM1192 | Apprendre la conduite stratégique | `generalInformationRaw`, `objectivesRaw`, `contentRaw`, `additionalInformationRaw` |
+| SEM1193 | Prendre et assumer son rôle | `generalInformationRaw`, `objectivesRaw`, `contentRaw` |
+| SEM1200 | Moi, Manager et négociateur | `generalInformationRaw`, `objectivesRaw` |
 
 ### Changements d’offres
 
@@ -133,7 +120,7 @@ Ces signaux sont informatifs et non bloquants. Ils ne modifient ni le ciblage ni
 | `objectivesRaw` | 1025/1080 | 94.9 % |
 | `contentRaw` | 938/1080 | 86.9 % |
 | `prerequisitesRaw` | 374/1080 | 34.6 % |
-| `additionalInformationRaw` | 325/1080 | 30.1 % |
+| `additionalInformationRaw` | 324/1080 | 30.0 % |
 
 ### Correspondance des libellés officiels
 
@@ -182,8 +169,8 @@ Ces sections n’ont pas été copiées car elles contenaient une adresse élect
 - SFIN-003 — Généralités (`generalInformationRaw`)
 - TRT011 — Informations complémentaires (`additionalInformationRaw`)
 - TRT012 — Informations complémentaires (`additionalInformationRaw`)
-- TRT023 — Informations complémentaires (`additionalInformationRaw`)
 - TRT024 — Informations complémentaires (`additionalInformationRaw`)
+- TRT023 — Informations complémentaires (`additionalInformationRaw`)
 - EP-372FEX — Généralités (`generalInformationRaw`)
 - EP-373FEX — Généralités (`generalInformationRaw`)
 - CO-1172HES — Contenu (`contentRaw`)
@@ -218,7 +205,7 @@ Les contrôles structurels sont réussis. Toute intégration dans l’applicatio
 
 ## Promotion
 
-- Date et heure de promotion : 2026-12-23T11:23:59.787Z
-- Snapshot candidat validé : 2026-12-23
-- Empreinte SHA-256 : `b615039caacac7c2947613fd553ef14a31ecf3feeffb21c914916d608caaf075`
+- Date et heure de promotion : 2026-12-31T09:15:36.987Z
+- Snapshot candidat validé : 2026-12-31
+- Empreinte SHA-256 : `f25ba7645da246d38072fd40af18f7ef572b6d433eeb716a773a60dcebc01a19`
 - Promotion manuelle confirmée.
