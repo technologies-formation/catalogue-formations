@@ -220,8 +220,10 @@ test('le workflow conserve le lancement manuel et planifie le mode réel quotidi
   )
   assert.match(
     workflow,
-    /if: \$\{\{ needs\.validate\.outputs\.has_changes == 'true' && \(github\.event_name == 'schedule' \|\| !inputs\.dry_run\) \}\}/,
+    /if: \$\{\{ github\.ref == 'refs\/heads\/main' && needs\.validate\.outputs\.has_changes == 'true' && \(github\.event_name == 'schedule' \|\| !inputs\.dry_run\) \}\}/,
   )
+  assert.match(workflow, /CONFIGURED_SOURCE: \$\{\{ vars\.CATALOGUE_IMPORT_SOURCE \|\| 'github' \}\}/)
+  assert.match(workflow, /infomaniak\) node scripts\/fetchInfomaniakCatalogue\.mjs/)
   assert.doesNotMatch(workflow, /git add \.|git push --force/)
   assert.match(workflow, /git add -- src\/data\/officialCatalogueSnapshot\.json reports\/catalogue-import-report\.md/)
   const testsIndex = workflow.indexOf('- name: Run tests after promotion')

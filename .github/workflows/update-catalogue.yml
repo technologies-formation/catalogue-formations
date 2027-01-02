@@ -12,6 +12,15 @@ on:
         required: true
         default: true
         type: boolean
+      import_source:
+        description: 'Source de collecte pour cet essai (le réglage du dépôt est utilisé par défaut)'
+        required: false
+        default: configured
+        type: choice
+        options:
+          - configured
+          - github
+          - infomaniak
       allow_large_catalogue_drop:
         description: 'Autoriser exceptionnellement une baisse du catalogue supérieure ou égale à 5 %'
         required: true
@@ -27,12 +36,15 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      id-token: write
     outputs:
       has_changes: ${{ steps.validate.outputs.has_changes }}
       snapshot_date: ${{ steps.validate.outputs.snapshot_date }}
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
       - name: Set up Node
         uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
         with:
@@ -41,7 +53,17 @@ jobs:
       - name: Install dependencies
         run: npm ci
       - name: Import candidate catalogue
-        run: npm run import:catalogue
+        env:
+          REQUESTED_SOURCE: ${{ inputs.import_source }}
+          CONFIGURED_SOURCE: ${{ vars.CATALOGUE_IMPORT_SOURCE || 'github' }}
+        run: |
+          source="${REQUESTED_SOURCE:-configured}"
+          if [ "$source" = configured ]; then source="$CONFIGURED_SOURCE"; fi
+          case "$source" in
+            github) npm run import:catalogue ;;
+            infomaniak) node scripts/fetchInfomaniakCatalogue.mjs ;;
+            *) echo "::error::CATALOGUE_IMPORT_SOURCE doit valoir github ou infomaniak"; exit 1 ;;
+          esac
       - name: Validate candidate and determine changes
         id: validate
         env:
@@ -75,7 +97,7 @@ jobs:
 
   publish:
     needs: validate
-    if: ${{ needs.validate.outputs.has_changes == 'true' && (github.event_name == 'schedule' || !inputs.dry_run) }}
+    if: ${{ github.ref == 'refs/heads/main' && needs.validate.outputs.has_changes == 'true' && (github.event_name == 'schedule' || !inputs.dry_run) }}
     runs-on: ubuntu-latest
     concurrency:
       group: pages
@@ -172,7 +194,7 @@ jobs:
 
   notify:
     needs: [validate, publish]
-    if: ${{ always() }}
+    if: ${{ always() && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
     permissions:
       contents: read

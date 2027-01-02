@@ -110,3 +110,35 @@ Tests sans réseau réel : cache hors ligne, corruption, écriture impossible, r
 incohérent et conservation de la même version entre les deux passes Luna.
 Ces contrôles sont des tests techniques et de régression, pas un nouveau benchmark
 indépendant de pertinence. Le score historique 37/40 reste inchangé.
+
+## Collecte HTTPS depuis le site d'essai Infomaniak
+
+La variable GitHub Actions `CATALOGUE_IMPORT_SOURCE` choisit le lieu de collecte.
+Sans variable ou avec `github`, le workflow exécute l'importeur sur GitHub Actions.
+Avec `infomaniak`, il appelle le site Node.js d'essai sur son adresse HTTPS
+Infomaniak. Le paramètre manuel `import_source` permet un essai à blanc avec
+`dry_run=true` sans modifier la variable. Seul un run sur `main` peut publier
+ou envoyer le courriel de résultat.
+
+Le service d'essai lance exclusivement l'importeur versionné. Il vérifie le
+jeton OIDC GitHub Actions et les identifiants du dépôt, du workflow et de la
+branche. Il ne dispose ni d'un accès GitHub en écriture ni des secrets de l'API
+du catalogue. Ses fichiers de travail sont temporaires. Un seul import tourne
+à la fois. Le JSON et le rapport restent accessibles au run initiateur pendant
+15 minutes après la collecte. GitHub valide leur cohérence et le volume par le
+circuit habituel, puis publie sur Pages après réussite des contrôles.
+
+Pour actualiser le service d'essai, préparer une copie privée d'une révision
+approuvée, installer `npm ci --omit=dev --ignore-scripts`, puis lancer
+`scripts/serveInfomaniakCatalogue.mjs` sur le port configuré au Manager.
+La route `/health` publie la révision indiquée dans `CATALOGUE_IMPORT_RELEASE`.
+Le service vérifie que les deux modules d'import et les références métier
+déployés correspondent à la révision GitHub qui demande l'import. S'ils évoluent,
+déployer cette révision sur le site d'essai avant le prochain import HTTPS.
+L'application du catalogue possède son propre déploiement.
+
+Pour revenir à la collecte précédente, passer `CATALOGUE_IMPORT_SOURCE` à
+`github` dans **Settings → Secrets and variables → Actions → Variables**.
+Le prochain run utilisera l'ancien chemin. Un run déjà lancé conserve sa
+configuration. Après une publication, vérifier la révision du manifeste Pages
+et l'empreinte affichée par le health du catalogue.
