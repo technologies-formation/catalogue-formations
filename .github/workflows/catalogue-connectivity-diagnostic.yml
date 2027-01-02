@@ -1,0 +1,66 @@
+name: Catalogue connectivity diagnostic 53289650910
+
+on:
+  push:
+    branches:
+      - diag/catalogue-connectivite-53289650910
+    paths:
+      - .github/workflows/catalogue-connectivity-diagnostic.yml
+
+permissions: {}
+
+jobs:
+  compare:
+    if: github.event.before == '010b7cc05e98a263674b79596d60ab70c947678e' && !github.event.deleted
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Set up Node
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: '26.15.1'
+          package-manager-cache: false
+
+      - name: Compare curl and global Node fetch
+        shell: bash
+        env:
+          CATALOGUE_DIAG_URL: https://outils.ge.ch/referentiel/formation/CatalogueDescription/
+          CATALOGUE_DIAG_USER_AGENT: CatalogueFormationEGE snapshot importer (low-frequency public catalogue read)
+        run: |
+          printf 'runner_image=%s image_version=%s\n' "$ImageOS" "$ImageVersion"
+          printf 'node_version=%s\n' "$(node --version)"
+
+          curl_status=0
+          curl --silent --show-error --location --connect-timeout 10 --max-time 20 \
+            --user-agent "$CATALOGUE_DIAG_USER_AGENT" --output /dev/null \
+            --write-out 'curl http=%{http_code} dns_s=%{time_namelookup} connect_s=%{time_connect} tls_s=%{time_appconnect} total_s=%{time_total}\n' \
+            "$CATALOGUE_DIAG_URL" || curl_status=$?
+          printf 'curl exit_code=%s\n' "$curl_status"
+
+          node --input-type=module <<'NODE'
+          const startedAt = performance.now()
+          let status = 'none'
+          let code = 'none'
+          let cause = 'none'
+          try {
+            const response = await fetch(process.env.CATALOGUE_DIAG_URL, {
+              headers: { 'User-Agent': process.env.CATALOGUE_DIAG_USER_AGENT },
+              redirect: 'follow',
+              signal: AbortSignal.timeout(20_000),
+            })
+            status = response.status
+            if (response.body) {
+              for await (const chunk of response.body) {
+                // Consume each chunk without logging response data.
+              }
+            }
+          } catch (error) {
+            code = error.cause?.code ?? (error.name === 'TimeoutError' ? error.name : error.code ?? error.name)
+            cause = error.cause?.message ?? error.message
+          }
+          console.log('node http=%s total_ms=%s error_code=%s error=%s',
+            status, Math.round(performance.now() - startedAt), code, cause)
+          NODE
+
+          printf 'dns_lookup_after_requests:\n'
+          timeout 5s getent ahosts outils.ge.ch | awk '{print $1}' | sort -u || true
