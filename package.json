@@ -8,7 +8,7 @@
     "start": "node server/searchApi.mjs",
     "build": "vite build",
     "build:self-hosted": "vite build --mode self-hosted",
-    "import:catalogue": "node scripts/importOfficialCatalogue.mjs",
+    "import:catalogue": "node scripts/probeInfomaniakAlert.mjs",
     "lint": "oxlint",
     "mail:catalogue": "node scripts/sendCatalogueUpdateEmail.mjs",
     "promote:catalogue": "node scripts/promoteOfficialCatalogue.mjs",

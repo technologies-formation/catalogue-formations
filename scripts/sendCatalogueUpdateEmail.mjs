@@ -111,7 +111,7 @@ export function buildCatalogueEmail({ status, metrics, runUrl, now = new Date(),
   ]
 
   return {
-    subject: `[Catalogue des formations] ${label}`,
+    subject: `[ESSAI A658-YG] [Catalogue des formations] ${label}`,
     text: lines.join('\n'),
     attachments: attachmentPath
       ? [{ filename: 'catalogue-import-report.candidate.md', path: attachmentPath }]
