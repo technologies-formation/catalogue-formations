@@ -1,10 +1,10 @@
 # Rapport d’import du catalogue officiel
 
-- Date du snapshot : 2026-12-31
+- Date du snapshot : 2027-01-02
 - URL source : https://outils.ge.ch/referentiel/formation/CatalogueDescription/
-- Durée totale de l’import : 145.8 secondes
-- Taille du JSON final : 2.12 Mio (2222070 octets)
-- Empreinte SHA-256 du snapshot : `f25ba7645da246d38072fd40af18f7ef572b6d433eeb716a773a60dcebc01a19`
+- Durée totale de l’import : 82.6 secondes
+- Taille du JSON final : 2.12 Mio (2222010 octets)
+- Empreinte SHA-256 du snapshot : `d015e5e7d2b130c6984970eb69196ddaeedae7c06eda5f2bd20bb60313efba56`
 
 ## Synthèse
 
@@ -26,7 +26,7 @@ Les ajouts, suppressions et modifications sont des évolutions métier à examin
 | Cours dans le candidat | 1080 |
 | Cours ajoutés | 0 |
 | Cours supprimés | 0 |
-| Cours modifiés | 4 |
+| Cours modifiés | 3 |
 | Cours dont les offres ont changé | 0 |
 | Anomalies techniques | 0 |
 
@@ -42,18 +42,13 @@ Aucun cours supprimé.
 
 | Code | Intitulé candidat | Changements |
 | --- | --- | --- |
-| SEM1192 | Apprendre la conduite stratégique | `targetAudienceRaw` : « Formation réservée aux nouvelles et nouveaux managers » → « Toute personne nouvellement engagée ou promue à une fonction managériale impliquant une responsabilité d'encadrement au sein de l'État de Genève. » |
-| SEM1193 | Prendre et assumer son rôle | `targetAudienceRaw` : « Formation réservée aux nouvelles et nouveaux managers » → « Toute personne nouvellement engagée ou promue à une fonction managériale impliquant une responsabilité d'encadrement au sein de l'État de Genève. » |
-| SEM1200 | Moi, Manager et négociateur | `titleRaw` : « Moi, manager et négociateur ! » → « Moi, Manager et négociateur »<br>`targetAudienceRaw` : « Formation réservée aux nouvelles et nouveaux managers » → « Toute personne nouvellement engagée ou promue à une fonction managériale impliquant une responsabilité d'encadrement au sein de l'État de Genève. » |
+| PJ-0042 | Introduction aux systèmes d'information<br>La convocation est directement adressée aux collaboratrices et collaborateurs par RH-Formation | `scheduledOpeningDates` : « 2027-01-01,2027-02-01,2027-03-01,2027-04-01,2027-05-01,2027-06-01,2027-07-01,2027-08-01,2027-09-01,2027-10-01 » → « 2027-02-01,2027-03-01,2027-04-01,2027-05-01,2027-06-01,2027-07-01,2027-08-01,2027-09-01,2027-10-01 » |
+| PJ-0091 | Recherche dans Swisslex et Legalis | `scheduledOpeningDates` : « 2027-01-01,2027-02-01,2027-03-01,2027-04-01 » → « 2027-02-01,2027-03-01,2027-04-01 » |
+| PJ-0092 | Recherche dans la législation et la jurisprudence | `scheduledOpeningDates` : « 2027-01-01,2027-02-01,2027-03-01,2027-04-01 » → « 2027-02-01,2027-03-01,2027-04-01 » |
 
 ### Cours modifiés — champs descriptifs longs
 
-| Code | Intitulé candidat | Champs modifiés |
-| --- | --- | --- |
-| S2-552 | W2 : Composer son portefeuille d'IA : choisir le bon outil pour le bon usage | `objectivesRaw` |
-| SEM1192 | Apprendre la conduite stratégique | `generalInformationRaw`, `objectivesRaw`, `contentRaw`, `additionalInformationRaw` |
-| SEM1193 | Prendre et assumer son rôle | `generalInformationRaw`, `objectivesRaw`, `contentRaw` |
-| SEM1200 | Moi, Manager et négociateur | `generalInformationRaw`, `objectivesRaw` |
+Aucun champ descriptif long n’a changé.
 
 ### Changements d’offres
 
@@ -169,8 +164,8 @@ Ces sections n’ont pas été copiées car elles contenaient une adresse élect
 - SFIN-003 — Généralités (`generalInformationRaw`)
 - TRT011 — Informations complémentaires (`additionalInformationRaw`)
 - TRT012 — Informations complémentaires (`additionalInformationRaw`)
-- TRT024 — Informations complémentaires (`additionalInformationRaw`)
 - TRT023 — Informations complémentaires (`additionalInformationRaw`)
+- TRT024 — Informations complémentaires (`additionalInformationRaw`)
 - EP-372FEX — Généralités (`generalInformationRaw`)
 - EP-373FEX — Généralités (`generalInformationRaw`)
 - CO-1172HES — Contenu (`contentRaw`)
@@ -205,7 +200,7 @@ Les contrôles structurels sont réussis. Toute intégration dans l’applicatio
 
 ## Promotion
 
-- Date et heure de promotion : 2026-12-31T09:15:36.987Z
-- Snapshot candidat validé : 2026-12-31
-- Empreinte SHA-256 : `f25ba7645da246d38072fd40af18f7ef572b6d433eeb716a773a60dcebc01a19`
+- Date et heure de promotion : 2027-01-02T12:50:56.206Z
+- Snapshot candidat validé : 2027-01-02
+- Empreinte SHA-256 : `d015e5e7d2b130c6984970eb69196ddaeedae7c06eda5f2bd20bb60313efba56`
 - Promotion manuelle confirmée.
